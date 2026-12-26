@@ -186,6 +186,11 @@
   #works{padding-top:8px}
   .works-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto auto auto auto auto auto;gap:22px;align-items:stretch}
   @media (max-width:700px){ .works-grid{grid-template-columns:1fr;grid-template-rows:none} }
+  .news-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .news-item{background:#fff;border:2px solid rgba(255,106,0,.45);border-radius:16px;padding:16px 18px}
+  .news-date{font-weight:700;color:#e05a00;font-size:14px}
+  .news-item p{margin:6px 0 0}
+  .news-item a{color:#0047ab;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
   .works-head{
     grid-column:1/-1;justify-self:start;margin:18px 0 -8px;padding-bottom:6px;
     font-size:clamp(1.25rem,3vw,1.5rem);font-weight:800;color:var(--blue);
@@ -432,6 +437,23 @@
       </div>
     </div>
   </div>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>トピックス＆ニュース</h2>
+      </div>
+      <ul class="news-list">
+        <li class="news-item">
+          <span class="news-date">2026.12.27</span>
+          <p><strong>年始用のあいさつカードを作成しました（無料）</strong></p>
+          <p>名前も文面も自由に変えられます。おみくじも出ます。<br />
+          <a href="https://takayuki-shi-ai88.github.io/new-year-surprise/" target="_blank" rel="noopener">https://takayuki-shi-ai88.github.io/new-year-surprise/</a></p>
+          <p>※アドレスをメールやLINEに入れるだけ！！</p>
+        </li>
+      </ul>
+    </div>
+  </section>
 
   <section id="services">
     <div class="wrap">
