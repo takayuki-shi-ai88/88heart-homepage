@@ -227,9 +227,12 @@
     display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;
     border-radius:14px;border:2px solid var(--line);background:#fff;
   }
-  .works-youtube-link{grid-column:1/-1;text-align:center;margin:-6px 0 0;font-weight:700}
+  .works-head-row{grid-column:1/-1;display:flex;flex-wrap:nowrap;align-items:flex-end;gap:16px;margin:18px 0 -8px}
+  .works-head-row .works-head{margin:0;white-space:nowrap}
+  .works-youtube-link{margin:0 0 0 auto;text-align:right;font-weight:700;font-size:.8rem;line-height:1.5;display:flex;flex-direction:column;align-items:flex-end}
   .works-youtube-link a{color:#0047ab;text-decoration:underline;text-underline-offset:3px;word-break:break-all}
   @media (prefers-color-scheme: dark){ .works-youtube-link a{color:#8db4ff} }
+  @media (max-width:700px){ .works-head-row{flex-wrap:wrap} .works-youtube-link{margin:0;text-align:left;align-items:flex-start} }
   .work h4{margin:0 0 8px;font-size:1.25rem;font-weight:800;font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif}
   .work p{margin:0;color:#5c6674;font-size:.95rem}
   .work-media{
@@ -531,7 +534,7 @@
           ※人物の周りにほとんど物が無く、顔が鮮明な画像をください。<br />
           作りたい方はDMで連絡ください。</p>
         </div>
-        <h3 class="works-head">音楽と動画、画像作成</h3>
+        <div class="works-head-row"><h3 class="works-head">音楽と動画、画像作成</h3><p class="works-youtube-link"><span>その他の動画はこちらから</span><a href="https://www.youtube.com/@88hearttoko" target="_blank" rel="noopener">https://www.youtube.com/@88hearttoko</a><a href="https://www.youtube.com/@ts8915" target="_blank" rel="noopener">https://www.youtube.com/@ts8915</a></p></div>
         <article class="work gold">
           <h4>Gold on the Water</h4>
           <p>音楽を作って、動画にしてYouTubeにアップしました。</p>
@@ -546,7 +549,6 @@
             <iframe src="https://www.youtube.com/embed/VLQkikP-Rs8" title="WINTER JAZZ" width="475" height="267" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
           </figure>
         </article>
-        <p class="works-youtube-link">その他の動画はこちらから<br /><a href="https://www.youtube.com/@88hearttoko" target="_blank" rel="noopener">https://www.youtube.com/@88hearttoko</a></p>
         <h3 class="works-head">ホームページ作成</h3>
         <article class="work homepage">
           <h4>88 Heart ホームページ</h4>
