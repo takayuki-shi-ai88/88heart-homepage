@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>88 Heart（ハチハチ ハート）｜AI開発、SNS運用、トレンド情報 — 埼玉県所沢市</title>
+<meta name="description" content="AIの力で仕事を楽しく、流行の兆しをいち早く。88 Heartは、埼玉県所沢市で、AI開発、SNS運用、トレンド情報の収集・発信を中心に手がけています。また、AI体験講座、付き添いサービス、寄せ植え、家庭料理、庭掃除、などのご相談も受け付けています。※寄せ植え、料理関係・庭掃除は、内容により対応可否と料金を事前にご相談させてください。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blue:#003da5; --blue-deep:#002c78; --orange:#ff6a00; --yellow:#ffc400;
+    --ink:#182234; --gray:#5c6674; --bg:#ffffff; --bg-soft:#fff8e6; --bg-blue:#eef4ff;
+    --line:#e3e8f0; --card:#ffffff;
+    --card-shadow:0 10px 24px rgba(120,72,0,.18),0 2px 6px rgba(0,44,120,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#eef2f9; --gray:#a7b2c4; --bg:#101827; --bg-soft:#1b2436; --bg-blue:#16233c;
+      --line:#2a3852; --card:#16203344; --card:#182338;
+      --card-shadow:0 10px 24px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans JP",sans-serif; line-height:1.8; font-size:16px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3,.round{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif}
+  a{color:var(--blue)}
+  @media (prefers-color-scheme: dark){ a{color:#8db4ff} }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  button{min-height:44px}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);
+    backdrop-filter:blur(8px);border-bottom:3px solid var(--yellow);
+  }
+  .header-in{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand img{width:44px;height:44px;flex:none}
+  .brand .brand-text{display:flex;flex-direction:column;justify-content:center}
+  .brand .name{display:block;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:.04em;color:var(--blue);line-height:1}
+  @media (prefers-color-scheme: dark){ .brand .name{color:#8db4ff} }
+  .brand .sub{display:block;font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;font-weight:800;font-size:.68rem;color:#ff6a00;letter-spacing:-.03em;line-height:1;margin-top:0}
+  nav{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  nav a{
+    color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem;
+    padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;
+  }
+  nav a:hover{background:var(--bg-soft)}
+  nav a.cta{background:var(--orange);color:#fff;padding:10px 18px}
+  nav a.cta:hover{background:#e65f00}
+  @media (max-width:640px){
+    nav a:not(.cta){display:none}
+    .brand .sub{display:none}
+  }
+
+  /* hero */
+  .hero{background:var(--yellow);position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:var(--blue)}
+  .hero-in{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;
+    padding-top:64px;padding-bottom:56px;position:relative;
+  }
+  .hero .kicker{font-weight:700;color:var(--blue-deep);letter-spacing:.14em;font-size:.85rem;margin:0 0 6px}
+  .hero h1{
+    margin:0;font-size:clamp(2.6rem,7vw,4.2rem);font-weight:800;letter-spacing:.03em;
+    color:var(--blue);line-height:1.1;
+  }
+  .hero .kana{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;font-weight:800;color:#ff6a00;letter-spacing:-.03em;line-height:1.1;margin:2px 0 0;font-size:clamp(1.2rem,3.2vw,1.9rem);white-space:nowrap}
+  .hero .slogan{
+    font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;
+    font-size:clamp(1.35rem,3.4vw,1.8rem);margin:22px 0 0;color:var(--ink);
+  }
+  .hero .lead{margin:14px 0 0;max-width:34em;color:#2a3448}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:12px 26px;
+    border-radius:999px;font-weight:800;text-decoration:none;font-size:1rem;
+    font-family:"M PLUS Rounded 1c",sans-serif;border:3px solid transparent;cursor:pointer;
+  }
+  .btn-orange{background:var(--orange);color:#fff}
+  .btn-orange:hover{background:#e65f00}
+  .btn-white{background:#fff;color:var(--blue);border-color:var(--blue)}
+  .btn-white:hover{background:var(--bg-blue)}
+  .hero-logo{display:flex;justify-content:center}
+  .hero-logo img{width:min(340px,72vw);height:auto;filter:drop-shadow(0 14px 28px rgba(0,44,120,.22))}
+  @media (max-width:760px){
+    .hero-in{grid-template-columns:1fr;padding-top:48px;padding-bottom:44px;text-align:center}
+    .hero .lead{margin-inline:auto}
+    .hero-btns{justify-content:center}
+    .hero-logo{order:-1}
+    .hero-logo img{width:min(220px,58vw)}
+  }
+
+  /* sections */
+  section{padding:64px 0}
+  .sec-head{display:flex;align-items:center;gap:14px;margin:0 0 8px}
+  .sec-head h2{margin:0;font-size:clamp(1.5rem,4vw,2rem);font-weight:800;color:var(--blue)}
+  @media (prefers-color-scheme: dark){ .sec-head h2{color:#8db4ff} }
+  .sec-lead{color:var(--gray);margin:0 0 32px;max-width:42em}
+
+  /* services */
+  #services{padding-bottom:56px}
+  .svc-grid{display:flex;flex-direction:column;gap:22px}
+  .svc-row{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch}
+  .svc.trend{padding-top:24px;padding-bottom:20px}
+  .svc.trend li{padding:10px 0}
+  .svc.trend li:first-child{padding-top:2px}
+  @media (max-width:760px){ .svc-row{grid-template-columns:1fr} }
+  .svc{
+    background:var(--card);border:2px solid var(--line);border-radius:20px;padding:28px 26px;
+    box-shadow:var(--card-shadow);
+  }
+  .svc.ai{border-top:10px solid var(--blue)}
+  .svc.trend{border-top:10px solid var(--orange)}
+  .svc h3{margin:0 0 4px;font-size:1.3rem;font-weight:800}
+  .svc .svc-sub{color:var(--gray);font-size:.9rem;margin:0 0 18px}
+  .svc-head{display:flex;align-items:flex-start;gap:8px 28px;flex-wrap:wrap;margin-bottom:18px}
+  .svc-head .svc-sub{margin:0}
+  .svc-tools{margin:2px 0 0 auto;color:var(--gray);font-size:.86rem;line-height:1.65;max-width:44em;flex:1 1 430px;text-align:left}
+  .svc-tools-head{display:block;font-weight:800;color:var(--ink);font-size:.95rem;line-height:1.5;margin-bottom:2px}
+  .svc-tools-list{margin:0}
+  @media (max-width:760px){ .svc-tools{flex-basis:100%;margin-left:0} }
+  .svc ul{list-style:none;margin:0;padding:0}
+  .svc li{padding:12px 0;border-top:1px dashed var(--line)}
+  .svc li:first-child{border-top:none;padding-top:2px}
+  .svc.ai ul{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+  .svc.ai li:nth-child(2){border-top:none;padding-top:2px}
+  @media (max-width:760px){
+    .svc.ai ul{grid-template-columns:1fr}
+    .svc.ai li:nth-child(2){border-top:1px dashed var(--line);padding-top:12px}
+  }
+  .svc li b{display:block;font-size:1.02rem}
+  .svc li b::before{content:"●";font-size:.6em;margin-right:.6em;vertical-align:.25em}
+  .svc.ai li b::before{color:var(--blue)}
+  .svc.trend li b::before{color:var(--orange)}
+  .svc li span{color:var(--gray);font-size:.92rem}
+  .consult{
+    background:var(--bg-soft);border:2px dashed var(--line);
+    border-radius:20px;padding:24px 26px;color:var(--gray);font-size:.95rem;
+    display:flex;flex-direction:column;justify-content:center;
+    box-shadow:var(--card-shadow);
+  }
+  .consult h3{margin:0 0 14px;font-size:1.15rem;font-weight:800;color:var(--ink)}
+  .consult .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 14px;padding:0}
+  .consult .chips li{
+    background:var(--card);border:1.5px solid var(--line);border-radius:999px;
+    padding:3px 14px;font-weight:700;color:var(--ink);font-size:.9rem;line-height:1.6;
+  }
+  .consult p{margin:0;line-height:1.7}
+  .consult .caution{margin-top:10px;font-size:.85rem;line-height:1.7}
+  .consult .consult-btn{align-self:flex-start;min-height:44px;padding:8px 24px;font-size:.95rem;margin-top:16px}
+
+  /* consultation notes */
+  .notes{
+    background:var(--bg-blue);border:2px solid var(--line);border-radius:20px;
+    padding:28px 26px;box-shadow:var(--card-shadow);
+  }
+  .notes h3{margin:0 0 6px;font-size:1.2rem;font-weight:800;color:var(--blue)}
+  @media (prefers-color-scheme: dark){ .notes h3{color:#8db4ff} }
+  .notes .notes-lead{margin:0 0 22px;color:var(--gray);font-size:.95rem;max-width:46em}
+  .notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  @media (max-width:820px){ .notes-grid{grid-template-columns:1fr;gap:20px} }
+  .note h4{
+    margin:0 0 10px;font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;
+    font-size:1.02rem;font-weight:800;
+    padding-bottom:8px;border-bottom:3px solid var(--yellow);
+  }
+  .note ul{list-style:none;margin:0;padding:0}
+  .note li{
+    position:relative;padding:0 0 0 1.1em;margin:0 0 8px;
+    color:var(--gray);font-size:.92rem;line-height:1.75;
+  }
+  .note li::before{content:"・";position:absolute;left:0;color:var(--orange);font-weight:800}
+
+  /* about */
+  .about{background:var(--bg-blue)}
+  .about-in{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:start}
+  .about .mark img{width:150px;height:150px}
+  @media (max-width:640px){
+    .about-in{grid-template-columns:1fr}
+    .about .mark{display:none}
+  }
+  .about p{margin:0 0 14px;max-width:44em}
+
+  /* overview table */
+  table{width:100%;border-collapse:collapse;background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--card-shadow)}
+  th,td{padding:16px 20px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+  tr:first-child th,tr:first-child td{border-top:none}
+  th{width:9.5em;background:var(--bg-soft);font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;white-space:nowrap}
+  @media (max-width:560px){
+    th,td{display:block;width:auto;padding:10px 18px}
+    th{border-top:1px solid var(--line);padding-bottom:0;background:none}
+    td{border-top:none;padding-top:2px}
+    tr:first-child th{border-top:none}
+  }
+
+  /* contact */
+  .contact{background:var(--yellow);position:relative}
+  .contact::before{content:"";position:absolute;inset:auto 0 0 0;height:10px;background:var(--orange)}
+  .contact h2{color:var(--blue-deep)}
+  .contact .sec-lead{color:#3d4659}
+  .contact-cards{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:22px;align-items:stretch}
+  @media (max-width:700px){ .contact-cards{grid-template-columns:1fr} }
+  .ccard{background:#fff;border-radius:20px;padding:24px 26px;color:var(--ink);height:100%;display:flex;flex-direction:column;box-shadow:var(--card-shadow)}
+  .ccard h3{margin:0 0 6px;font-size:1.2rem;font-weight:800;color:var(--blue)}
+  .ccard p{margin:0 0 14px;color:#4a5468;font-size:.95rem}
+  .ccard .addr{word-break:break-all;font-weight:700}
+  .ccard .addr a{color:#0047ab;text-decoration:underline;text-decoration-color:#0047ab;text-underline-offset:3px}
+  .ccard .addr a:hover{color:#0047ab;text-decoration-color:#0047ab}
+  #overview td a{color:#0047ab;text-decoration:underline;text-decoration-color:#0047ab;text-underline-offset:3px}
+  #overview td a:hover{color:#0047ab;text-decoration-color:#0047ab}
+  .ccard.sns{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:stretch}
+  .ccard-main{min-width:0;display:flex;flex-direction:column}
+  .ccard .copy-row{margin-top:auto}
+  .ccard.sns p{margin-bottom:10px}
+  .ccard.sns .addr{margin-bottom:14px}
+  .ccard .qr{display:block;margin:0;align-self:center;border:2px solid var(--line);border-radius:14px;padding:10px;background:#fff;line-height:0}
+  .ccard .qr img{width:132px;height:132px;display:block}
+  @media (max-width:700px){
+    .ccard{padding:22px 20px}
+    .ccard.sns{gap:14px}
+    .ccard .qr img{width:112px;height:112px}
+  }
+  @media (max-width:400px){
+    .ccard.sns h3{font-size:1.05rem}
+    .ccard .qr{padding:8px}
+    .ccard .qr img{width:96px;height:96px}
+  }
+  .copy-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn-copy{
+    background:#fff;color:var(--blue);border:3px solid var(--blue);border-radius:999px;
+    padding:8px 20px;font-weight:800;font-family:"M PLUS Rounded 1c",sans-serif;cursor:pointer;font-size:.95rem;
+  }
+  .btn-copy:hover{background:var(--bg-blue)}
+  .copied{color:#0a7a42;font-weight:700;font-size:.9rem;visibility:hidden}
+  .copied.on{visibility:visible}
+  /* お問い合わせカードのボタンは全て同じ大きさ */
+  .ccard .copy-row{position:relative}
+  .ccard .btn,.ccard .btn-copy{
+    width:190px;height:52px;min-height:52px;padding:0 12px;flex:none;
+    display:inline-flex;align-items:center;justify-content:center;text-align:center;
+    white-space:nowrap;font-size:.98rem;line-height:1.2;
+  }
+  .ccard .copied{position:absolute;left:4px;bottom:calc(100% + 2px)}
+  @media (max-width:700px){
+    .ccard .btn,.ccard .btn-copy{width:150px;height:48px;min-height:48px;padding:0 6px;font-size:.9rem}
+  }
+  @media (max-width:400px){
+    .ccard .btn,.ccard .btn-copy{width:140px;font-size:.86rem}
+  }
+
+  footer{background:var(--blue-deep);color:#dbe7ff;padding:36px 0 44px}
+  .footer-in{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  footer img{width:52px;height:52px}
+  footer .fname{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;color:#fff;font-size:1.15rem;letter-spacing:.04em}
+  footer .fslogan{font-size:.88rem}
+  footer nav{margin-left:auto}
+  footer nav a{color:#dbe7ff;font-size:.9rem}
+  footer nav a:hover{background:rgba(255,255,255,.12)}
+  .hp-updated{margin:22px 0 0;font-size:.88rem;color:#dbe7ff}
+</style>
+</head>
+<body>
+
+<!-- logo: 名刺ロゴ 88heart-logo.svg をそのまま使用 -->
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="88 Heart トップへ">
+      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAuMG1tIiBoZWlnaHQ9IjEwMC4wbW0iIHZpZXdCb3g9IjAgMCAxMDAwIDEwMDAiPgo8dGl0bGU+ODggSGVhcnQgbG9nbzwvdGl0bGU+CjxnIGlkPSJsb2dvIj48Y2lyY2xlIGlkPSJiaWctY2lyY2xlIiBjeD0iNTAwIiBjeT0iNTAwIiByPSI0NjAiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0ZGNkEwMCIgc3Ryb2tlLXdpZHRoPSI1MC42Ii8+PGNpcmNsZSBpZD0iY2lyY2xlLXRvcC1sZWZ0IiBjeD0iMzU3LjQiIGN5PSIzNTcuNCIgcj0iMTQyLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNDdBQiIgc3Ryb2tlLXdpZHRoPSI0MC4wIi8+PGNpcmNsZSBpZD0iY2lyY2xlLWJvdHRvbS1sZWZ0IiBjeD0iMzU3LjQiIGN5PSI2NDIuNiIgcj0iMTQyLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNDdBQiIgc3Ryb2tlLXdpZHRoPSI0MC4wIi8+PGNpcmNsZSBpZD0iY2lyY2xlLWJvdHRvbS1yaWdodCIgY3g9IjY0Mi42IiBjeT0iNjQyLjYiIHI9IjE0Mi42IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDQ3QUIiIHN0cm9rZS13aWR0aD0iNDAuMCIvPjxwYXRoIGlkPSJoZWFydCIgZD0iTTY0Mi42LDMxMS4wTDY0Mi42LDMxMC45TDY0Mi42LDMxMC4zTDY0Mi43LDMwOS40TDY0Mi45LDMwOC4xTDY0My4yLDMwNi41TDY0My42LDMwNC41TDY0NC4xLDMwMi4zTDY0NC45LDI5OS44TDY0NS44LDI5Ny4wTDY0Ny4wLDI5NC4wTDY0OC40LDI5MC45TDY1MC4wLDI4Ny42TDY1MS45LDI4NC4yTDY1NC4xLDI4MC44TDY1Ni41LDI3Ny4zTDY1OS4yLDI3My44TDY2Mi4yLDI3MC40TDY2NS40LDI2Ny4xTDY2OC45LDI2NC4wTDY3Mi43LDI2MS4wTDY3Ni44LDI1OC4yTDY4MS4wLDI1NS43TDY4NS41LDI1My40TDY5MC4yLDI1MS40TDY5NS4wLDI0OS44TDcwMC4xLDI0OC41TDcwNS4yLDI0Ny42TDcxMC41LDI0Ny4wTDcxNS44LDI0Ni45TDcyMS4yLDI0Ny4xTDcyNi41LDI0Ny43TDczMS45LDI0OC44TDczNy4yLDI1MC4yTDc0Mi40LDI1Mi4wTDc0Ny41LDI1NC4yTDc1Mi41LDI1Ni44TDc1Ny4zLDI1OS44TDc2MS44LDI2My4wTDc2Ni4yLDI2Ni42TDc3MC4yLDI3MC41TDc3NC4wLDI3NC43TDc3Ny40LDI3OS4xTDc4MC41LDI4My43TDc4My4yLDI4OC41TDc4NS41LDI5My41TDc4Ny41LDI5OC43TDc4OS4wLDMwNC4wTDc5MC4xLDMwOS4zTDc5MC43LDMxNC44TDc5MS4wLDMyMC4zTDc5MC43LDMyNS45TDc5MC4xLDMzMS40TDc4OS4wLDMzNy4wTDc4Ny41LDM0Mi42TDc4NS41LDM0OC4xTDc4My4yLDM1My42TDc4MC41LDM1OS4wTDc3Ny40LDM2NC40TDc3NC4wLDM2OS43TDc3MC4yLDM3NS4wTDc2Ni4yLDM4MC4yTDc2MS44LDM4NS4zTDc1Ny4zLDM5MC40TDc1Mi41LDM5NS40TDc0Ny41LDQwMC4zTDc0Mi40LDQwNS4yTDczNy4yLDQxMC4wTDczMS45LDQxNC43TDcyNi41LDQxOS40TDcyMS4yLDQyNC4xTDcxNS44LDQyOC42TDcxMC41LDQzMy4yTDcwNS4yLDQzNy43TDcwMC4xLDQ0Mi4xTDY5NS4wLDQ0Ni41TDY5MC4yLDQ1MC44TDY4NS41LDQ1NS4xTDY4MS4wLDQ1OS4zTDY3Ni44LDQ2My40TDY3Mi43LDQ2Ny41TDY2OC45LDQ3MS40TDY2NS40LDQ3NS4zTDY2Mi4yLDQ3OS4xTDY1OS4yLDQ4Mi44TDY1Ni41LDQ4Ni4zTDY1NC4xLDQ4OS43TDY1MS45LDQ5Mi45TDY1MC4wLDQ5Ni4wTDY0OC40LDQ5OC44TDY0Ny4wLDUwMS41TDY0NS44LDUwNC4wTDY0NC45LDUwNi4yTDY0NC4xLDUwOC4yTDY0My42LDUxMC4wTDY0My4yLDUxMS41TDY0Mi45LDUxMi44TDY0Mi43LDUxMy44TDY0Mi42LDUxNC41TDY0Mi42LDUxNC45TDY0Mi42LDUxNS4wTDY0Mi42LDUxNC45TDY0Mi42LDUxNC41TDY0Mi41LDUxMy44TDY0Mi4zLDUxMi44TDY0Mi4wLDUxMS41TDY0MS42LDUxMC4wTDY0MS4xLDUwOC4yTDY0MC4zLDUwNi4yTDYzOS40LDUwNC4wTDYzOC4yLDUwMS41TDYzNi44LDQ5OC44TDYzNS4yLDQ5Ni4wTDYzMy4zLDQ5Mi45TDYzMS4xLDQ4OS43TDYyOC43LDQ4Ni4zTDYyNi4wLDQ4Mi44TDYyMy4wLDQ3OS4xTDYxOS44LDQ3NS4zTDYxNi4zLDQ3MS40TDYxMi41LDQ2Ny41TDYwOC40LDQ2My40TDYwNC4yLDQ1OS4zTDU5OS43LDQ1NS4xTDU5NS4wLDQ1MC44TDU5MC4yLDQ0Ni41TDU4NS4xLDQ0Mi4xTDU4MC4wLDQzNy43TDU3NC43LDQzMy4yTDU2OS40LDQyOC42TDU2NC4wLDQyNC4xTDU1OC43LDQxOS40TDU1My4zLDQxNC43TDU0OC4wLDQxMC4wTDU0Mi44LDQwNS4yTDUzNy43LDQwMC4zTDUzMi43LDM5NS40TDUyNy45LDM5MC40TDUyMy40LDM4NS4zTDUxOS4wLDM4MC4yTDUxNS4wLDM3NS4wTDUxMS4yLDM2OS43TDUwNy44LDM2NC40TDUwNC43LDM1OS4wTDUwMi4wLDM1My42TDQ5OS43LDM0OC4xTDQ5Ny43LDM0Mi42TDQ5Ni4yLDMzNy4wTDQ5NS4xLDMzMS40TDQ5NC41LDMyNS45TDQ5NC4yLDMyMC4zTDQ5NC41LDMxNC44TDQ5NS4xLDMwOS4zTDQ5Ni4yLDMwNC4wTDQ5Ny43LDI5OC43TDQ5OS43LDI5My41TDUwMi4wLDI4OC41TDUwNC43LDI4My43TDUwNy44LDI3OS4xTDUxMS4yLDI3NC43TDUxNS4wLDI3MC41TDUxOS4wLDI2Ni42TDUyMy40LDI2My4wTDUyNy45LDI1OS44TDUzMi43LDI1Ni44TDUzNy43LDI1NC4yTDU0Mi44LDI1Mi4wTDU0OC4wLDI1MC4yTDU1My4zLDI0OC44TDU1OC43LDI0Ny43TDU2NC4wLDI0Ny4xTDU2OS40LDI0Ni45TDU3NC43LDI0Ny4wTDU4MC4wLDI0Ny42TDU4NS4xLDI0OC41TDU5MC4yLDI0OS44TDU5NS4wLDI1MS40TDU5OS43LDI1My40TDYwNC4yLDI1NS43TDYwOC40LDI1OC4yTDYxMi41LDI2MS4wTDYxNi4zLDI2NC4wTDYxOS44LDI2Ny4xTDYyMy4wLDI3MC40TDYyNi4wLDI3My44TDYyOC43LDI3Ny4zTDYzMS4xLDI4MC44TDYzMy4zLDI4NC4yTDYzNS4yLDI4Ny42TDYzNi44LDI5MC45TDYzOC4yLDI5NC4wTDYzOS40LDI5Ny4wTDY0MC4zLDI5OS44TDY0MS4xLDMwMi4zTDY0MS42LDMwNC41TDY0Mi4wLDMwNi41TDY0Mi4zLDMwOC4xTDY0Mi41LDMwOS40TDY0Mi42LDMxMC4zTDY0Mi42LDMxMC45TDY0Mi42LDMxMS4wWiIgZmlsbD0iI0ZGNkEwMCIvPjxwYXRoIGlkPSJoZWFydC1pbm5lciIgZD0iTTY0Mi42LDMxNy4wTDY0Mi42LDMxNi44TDY0Mi42LDMxNi40TDY0Mi43LDMxNS44TDY0Mi44LDMxNC45TDY0My4wLDMxMy43TDY0My4zLDMxMi4zTDY0My43LDMxMC43TDY0NC4yLDMwOC45TDY0NC45LDMwNi45TDY0NS43LDMwNC44TDY0Ni43LDMwMi41TDY0Ny45LDMwMC4yTDY0OS4zLDI5Ny43TDY1MC44LDI5NS4zTDY1Mi41LDI5Mi44TDY1NC41LDI5MC4zTDY1Ni42LDI4Ny45TDY1OS4wLDI4NS41TDY2MS41LDI4My4yTDY2NC4yLDI4MS4xTDY2Ny4xLDI3OS4xTDY3MC4xLDI3Ny4zTDY3My40LDI3NS42TDY3Ni43LDI3NC4yTDY4MC4yLDI3My4xTDY4My44LDI3Mi4xTDY4Ny41LDI3MS41TDY5MS4yLDI3MS4xTDY5NS4xLDI3MS4wTDY5OC45LDI3MS4xTDcwMi44LDI3MS42TDcwNi42LDI3Mi4zTDcxMC40LDI3My40TDcxNC4yLDI3NC43TDcxNy44LDI3Ni4zTDcyMS40LDI3OC4xTDcyNC44LDI4MC4yTDcyOC4xLDI4Mi42TDczMS4yLDI4NS4xTDczNC4xLDI4Ny45TDczNi44LDI5MC45TDczOS4yLDI5NC4xTDc0MS40LDI5Ny40TDc0My40LDMwMC44TDc0NS4wLDMwNC40TDc0Ni40LDMwOC4xTDc0Ny41LDMxMS45TDc0OC4zLDMxNS44TDc0OC44LDMxOS43TDc0OC45LDMyMy42TDc0OC44LDMyNy42TDc0OC4zLDMzMS42TDc0Ny41LDMzNS42TDc0Ni40LDMzOS42TDc0NS4wLDM0My41TDc0My40LDM0Ny41TDc0MS40LDM1MS40TDczOS4yLDM1NS4yTDczNi44LDM1OS4wTDczNC4xLDM2Mi44TDczMS4yLDM2Ni41TDcyOC4xLDM3MC4yTDcyNC44LDM3My44TDcyMS40LDM3Ny40TDcxNy44LDM4MS4wTDcxNC4yLDM4NC40TDcxMC40LDM4Ny45TDcwNi42LDM5MS4zTDcwMi44LDM5NC43TDY5OC45LDM5OC4wTDY5NS4xLDQwMS4zTDY5MS4yLDQwNC41TDY4Ny41LDQwNy43TDY4My44LDQxMC45TDY4MC4yLDQxNC4wTDY3Ni43LDQxNy4xTDY3My40LDQyMC4yTDY3MC4xLDQyMy4yTDY2Ny4xLDQyNi4yTDY2NC4yLDQyOS4xTDY2MS41LDQzMS45TDY1OS4wLDQzNC43TDY1Ni42LDQzNy40TDY1NC41LDQ0MC4wTDY1Mi41LDQ0Mi42TDY1MC44LDQ0NS4wTDY0OS4zLDQ0Ny4zTDY0Ny45LDQ0OS41TDY0Ni43LDQ1MS42TDY0NS43LDQ1My41TDY0NC45LDQ1NS4zTDY0NC4yLDQ1Ni45TDY0My43LDQ1OC4zTDY0My4zLDQ1OS42TDY0My4wLDQ2MC43TDY0Mi44LDQ2MS42TDY0Mi43LDQ2Mi4zTDY0Mi42LDQ2Mi44TDY0Mi42LDQ2My4xTDY0Mi42LDQ2My4yTDY0Mi42LDQ2My4xTDY0Mi42LDQ2Mi44TDY0Mi41LDQ2Mi4zTDY0Mi40LDQ2MS42TDY0Mi4yLDQ2MC43TDY0MS45LDQ1OS42TDY0MS41LDQ1OC4zTDY0MS4wLDQ1Ni45TDY0MC4zLDQ1NS4zTDYzOS41LDQ1My41TDYzOC41LDQ1MS42TDYzNy4zLDQ0OS41TDYzNS45LDQ0Ny4zTDYzNC40LDQ0NS4wTDYzMi43LDQ0Mi42TDYzMC43LDQ0MC4wTDYyOC42LDQzNy40TDYyNi4yLDQzNC43TDYyMy43LDQzMS45TDYyMS4wLDQyOS4xTDYxOC4xLDQyNi4yTDYxNS4xLDQyMy4yTDYxMS44LDQyMC4yTDYwOC41LDQxNy4xTDYwNS4wLDQxNC4wTDYwMS40LDQxMC45TDU5Ny43LDQwNy43TDU5NC4wLDQwNC41TDU5MC4xLDQwMS4zTDU4Ni4zLDM5OC4wTDU4Mi40LDM5NC43TDU3OC42LDM5MS4zTDU3NC44LDM4Ny45TDU3MS4wLDM4NC40TDU2Ny40LDM4MS4wTDU2My44LDM3Ny40TDU2MC40LDM3My44TDU1Ny4xLDM3MC4yTDU1NC4wLDM2Ni41TDU1MS4xLDM2Mi44TDU0OC40LDM1OS4wTDU0Ni4wLDM1NS4yTDU0My44LDM1MS40TDU0MS44LDM0Ny41TDU0MC4yLDM0My41TDUzOC44LDMzOS42TDUzNy43LDMzNS42TDUzNi45LDMzMS42TDUzNi40LDMyNy42TDUzNi4zLDMyMy42TDUzNi40LDMxOS43TDUzNi45LDMxNS44TDUzNy43LDMxMS45TDUzOC44LDMwOC4xTDU0MC4yLDMwNC40TDU0MS44LDMwMC44TDU0My44LDI5Ny40TDU0Ni4wLDI5NC4xTDU0OC40LDI5MC45TDU1MS4xLDI4Ny45TDU1NC4wLDI4NS4xTDU1Ny4xLDI4Mi42TDU2MC40LDI4MC4yTDU2My44LDI3OC4xTDU2Ny40LDI3Ni4zTDU3MS4wLDI3NC43TDU3NC44LDI3My40TDU3OC42LDI3Mi4zTDU4Mi40LDI3MS42TDU4Ni4zLDI3MS4xTDU5MC4xLDI3MS4wTDU5NC4wLDI3MS4xTDU5Ny43LDI3MS41TDYwMS40LDI3Mi4xTDYwNS4wLDI3My4xTDYwOC41LDI3NC4yTDYxMS44LDI3NS42TDYxNS4xLDI3Ny4zTDYxOC4xLDI3OS4xTDYyMS4wLDI4MS4xTDYyMy43LDI4My4yTDYyNi4yLDI4NS41TDYyOC42LDI4Ny45TDYzMC43LDI5MC4zTDYzMi43LDI5Mi44TDYzNC40LDI5NS4zTDYzNS45LDI5Ny43TDYzNy4zLDMwMC4yTDYzOC41LDMwMi41TDYzOS41LDMwNC44TDY0MC4zLDMwNi45TDY0MS4wLDMwOC45TDY0MS41LDMxMC43TDY0MS45LDMxMi4zTDY0Mi4yLDMxMy43TDY0Mi40LDMxNC45TDY0Mi41LDMxNS44TDY0Mi42LDMxNi40TDY0Mi42LDMxNi44TDY0Mi42LDMxNy4wWiIgZmlsbD0iI0ZGRkZGRiIvPjwvZz4KPC9zdmc+Cg==" alt="" aria-hidden="true" />
+      <span class="brand-text">
+        <span class="name">88 Heart</span>
+        <span class="sub">ハチハチ ハート</span>
+      </span>
+    </a>
+    <nav aria-label="ページ内メニュー">
+      <a href="#services">事業内容</a>
+      <a href="#about">88 Heartについて</a>
+      <a href="#overview">事業概要</a>
+      <a class="cta" href="#contact">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <p class="kicker">埼玉県所沢市 ／ AI開発・SNS運用・トレンド情報</p>
+        <h1>88 Heart</h1>
+        <p class="kana">ハチハチ ハート</p>
+        <p class="slogan">AIの力で仕事を楽しく、<br />流行の兆しをいち早く。</p>
+        <p class="lead">88 Heartは、AI開発、SNS運用、トレンド情報の収集・発信を中心に手がけています。 また、AI体験講座、付き添いサービス、寄せ植え、家庭料理、庭掃除、などのご相談も受け付けています。※寄せ植え、料理関係・庭掃除は、内容により対応可否と料金を事前にご相談させてください。</p>
+        <div class="hero-btns">
+          <a class="btn btn-orange" href="#contact">お問い合わせはこちら</a>
+          <a class="btn btn-white" href="#services">事業内容を見る</a>
+        </div>
+      </div>
+      <div class="hero-logo">
+        <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAuMG1tIiBoZWlnaHQ9IjEwMC4wbW0iIHZpZXdCb3g9IjAgMCAxMDAwIDEwMDAiPgo8dGl0bGU+ODggSGVhcnQgbG9nbzwvdGl0bGU+CjxnIGlkPSJsb2dvIj48Y2lyY2xlIGlkPSJiaWctY2lyY2xlIiBjeD0iNTAwIiBjeT0iNTAwIiByPSI0NjAiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0ZGNkEwMCIgc3Ryb2tlLXdpZHRoPSI1MC42Ii8+PGNpcmNsZSBpZD0iY2lyY2xlLXRvcC1sZWZ0IiBjeD0iMzU3LjQiIGN5PSIzNTcuNCIgcj0iMTQyLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNDdBQiIgc3Ryb2tlLXdpZHRoPSI0MC4wIi8+PGNpcmNsZSBpZD0iY2lyY2xlLWJvdHRvbS1sZWZ0IiBjeD0iMzU3LjQiIGN5PSI2NDIuNiIgcj0iMTQyLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNDdBQiIgc3Ryb2tlLXdpZHRoPSI0MC4wIi8+PGNpcmNsZSBpZD0iY2lyY2xlLWJvdHRvbS1yaWdodCIgY3g9IjY0Mi42IiBjeT0iNjQyLjYiIHI9IjE0Mi42IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDQ3QUIiIHN0cm9rZS13aWR0aD0iNDAuMCIvPjxwYXRoIGlkPSJoZWFydCIgZD0iTTY0Mi42LDMxMS4wTDY0Mi42LDMxMC45TDY0Mi42LDMxMC4zTDY0Mi43LDMwOS40TDY0Mi45LDMwOC4xTDY0My4yLDMwNi41TDY0My42LDMwNC41TDY0NC4xLDMwMi4zTDY0NC45LDI5OS44TDY0NS44LDI5Ny4wTDY0Ny4wLDI5NC4wTDY0OC40LDI5MC45TDY1MC4wLDI4Ny42TDY1MS45LDI4NC4yTDY1NC4xLDI4MC44TDY1Ni41LDI3Ny4zTDY1OS4yLDI3My44TDY2Mi4yLDI3MC40TDY2NS40LDI2Ny4xTDY2OC45LDI2NC4wTDY3Mi43LDI2MS4wTDY3Ni44LDI1OC4yTDY4MS4wLDI1NS43TDY4NS41LDI1My40TDY5MC4yLDI1MS40TDY5NS4wLDI0OS44TDcwMC4xLDI0OC41TDcwNS4yLDI0Ny42TDcxMC41LDI0Ny4wTDcxNS44LDI0Ni45TDcyMS4yLDI0Ny4xTDcyNi41LDI0Ny43TDczMS45LDI0OC44TDczNy4yLDI1MC4yTDc0Mi40LDI1Mi4wTDc0Ny41LDI1NC4yTDc1Mi41LDI1Ni44TDc1Ny4zLDI1OS44TDc2MS44LDI2My4wTDc2Ni4yLDI2Ni42TDc3MC4yLDI3MC41TDc3NC4wLDI3NC43TDc3Ny40LDI3OS4xTDc4MC41LDI4My43TDc4My4yLDI4OC41TDc4NS41LDI5My41TDc4Ny41LDI5OC43TDc4OS4wLDMwNC4wTDc5MC4xLDMwOS4zTDc5MC43LDMxNC44TDc5MS4wLDMyMC4zTDc5MC43LDMyNS45TDc5MC4xLDMzMS40TDc4OS4wLDMzNy4wTDc4Ny41LDM0Mi42TDc4NS41LDM0OC4xTDc4My4yLDM1My42TDc4MC41LDM1OS4wTDc3Ny40LDM2NC40TDc3NC4wLDM2OS43TDc3MC4yLDM3NS4wTDc2Ni4yLDM4MC4yTDc2MS44LDM4NS4zTDc1Ny4zLDM5MC40TDc1Mi41LDM5NS40TDc0Ny41LDQwMC4zTDc0Mi40LDQwNS4yTDczNy4yLDQxMC4wTDczMS45LDQxNC43TDcyNi41LDQxOS40TDcyMS4yLDQyNC4xTDcxNS44LDQyOC42TDcxMC41LDQzMy4yTDcwNS4yLDQzNy43TDcwMC4xLDQ0Mi4xTDY5NS4wLDQ0Ni41TDY5MC4yLDQ1MC44TDY4NS41LDQ1NS4xTDY4MS4wLDQ1OS4zTDY3Ni44LDQ2My40TDY3Mi43LDQ2Ny41TDY2OC45LDQ3MS40TDY2NS40LDQ3NS4zTDY2Mi4yLDQ3OS4xTDY1OS4yLDQ4Mi44TDY1Ni41LDQ4Ni4zTDY1NC4xLDQ4OS43TDY1MS45LDQ5Mi45TDY1MC4wLDQ5Ni4wTDY0OC40LDQ5OC44TDY0Ny4wLDUwMS41TDY0NS44LDUwNC4wTDY0NC45LDUwNi4yTDY0NC4xLDUwOC4yTDY0My42LDUxMC4wTDY0My4yLDUxMS41TDY0Mi45LDUxMi44TDY0Mi43LDUxMy44TDY0Mi42LDUxNC41TDY0Mi42LDUxNC45TDY0Mi42LDUxNS4wTDY0Mi42LDUxNC45TDY0Mi42LDUxNC41TDY0Mi41LDUxMy44TDY0Mi4zLDUxMi44TDY0Mi4wLDUxMS41TDY0MS42LDUxMC4wTDY0MS4xLDUwOC4yTDY0MC4zLDUwNi4yTDYzOS40LDUwNC4wTDYzOC4yLDUwMS41TDYzNi44LDQ5OC44TDYzNS4yLDQ5Ni4wTDYzMy4zLDQ5Mi45TDYzMS4xLDQ4OS43TDYyOC43LDQ4Ni4zTDYyNi4wLDQ4Mi44TDYyMy4wLDQ3OS4xTDYxOS44LDQ3NS4zTDYxNi4zLDQ3MS40TDYxMi41LDQ2Ny41TDYwOC40LDQ2My40TDYwNC4yLDQ1OS4zTDU5OS43LDQ1NS4xTDU5NS4wLDQ1MC44TDU5MC4yLDQ0Ni41TDU4NS4xLDQ0Mi4xTDU4MC4wLDQzNy43TDU3NC43LDQzMy4yTDU2OS40LDQyOC42TDU2NC4wLDQyNC4xTDU1OC43LDQxOS40TDU1My4zLDQxNC43TDU0OC4wLDQxMC4wTDU0Mi44LDQwNS4yTDUzNy43LDQwMC4zTDUzMi43LDM5NS40TDUyNy45LDM5MC40TDUyMy40LDM4NS4zTDUxOS4wLDM4MC4yTDUxNS4wLDM3NS4wTDUxMS4yLDM2OS43TDUwNy44LDM2NC40TDUwNC43LDM1OS4wTDUwMi4wLDM1My42TDQ5OS43LDM0OC4xTDQ5Ny43LDM0Mi42TDQ5Ni4yLDMzNy4wTDQ5NS4xLDMzMS40TDQ5NC41LDMyNS45TDQ5NC4yLDMyMC4zTDQ5NC41LDMxNC44TDQ5NS4xLDMwOS4zTDQ5Ni4yLDMwNC4wTDQ5Ny43LDI5OC43TDQ5OS43LDI5My41TDUwMi4wLDI4OC41TDUwNC43LDI4My43TDUwNy44LDI3OS4xTDUxMS4yLDI3NC43TDUxNS4wLDI3MC41TDUxOS4wLDI2Ni42TDUyMy40LDI2My4wTDUyNy45LDI1OS44TDUzMi43LDI1Ni44TDUzNy43LDI1NC4yTDU0Mi44LDI1Mi4wTDU0OC4wLDI1MC4yTDU1My4zLDI0OC44TDU1OC43LDI0Ny43TDU2NC4wLDI0Ny4xTDU2OS40LDI0Ni45TDU3NC43LDI0Ny4wTDU4MC4wLDI0Ny42TDU4NS4xLDI0OC41TDU5MC4yLDI0OS44TDU5NS4wLDI1MS40TDU5OS43LDI1My40TDYwNC4yLDI1NS43TDYwOC40LDI1OC4yTDYxMi41LDI2MS4wTDYxNi4zLDI2NC4wTDYxOS44LDI2Ny4xTDYyMy4wLDI3MC40TDYyNi4wLDI3My44TDYyOC43LDI3Ny4zTDYzMS4xLDI4MC44TDYzMy4zLDI4NC4yTDYzNS4yLDI4Ny42TDYzNi44LDI5MC45TDYzOC4yLDI5NC4wTDYzOS40LDI5Ny4wTDY0MC4zLDI5OS44TDY0MS4xLDMwMi4zTDY0MS42LDMwNC41TDY0Mi4wLDMwNi41TDY0Mi4zLDMwOC4xTDY0Mi41LDMwOS40TDY0Mi42LDMxMC4zTDY0Mi42LDMxMC45TDY0Mi42LDMxMS4wWiIgZmlsbD0iI0ZGNkEwMCIvPjxwYXRoIGlkPSJoZWFydC1pbm5lciIgZD0iTTY0Mi42LDMxNy4wTDY0Mi42LDMxNi44TDY0Mi42LDMxNi40TDY0Mi43LDMxNS44TDY0Mi44LDMxNC45TDY0My4wLDMxMy43TDY0My4zLDMxMi4zTDY0My43LDMxMC43TDY0NC4yLDMwOC45TDY0NC45LDMwNi45TDY0NS43LDMwNC44TDY0Ni43LDMwMi41TDY0Ny45LDMwMC4yTDY0OS4zLDI5Ny43TDY1MC44LDI5NS4zTDY1Mi41LDI5Mi44TDY1NC41LDI5MC4zTDY1Ni42LDI4Ny45TDY1OS4wLDI4NS41TDY2MS41LDI4My4yTDY2NC4yLDI4MS4xTDY2Ny4xLDI3OS4xTDY3MC4xLDI3Ny4zTDY3My40LDI3NS42TDY3Ni43LDI3NC4yTDY4MC4yLDI3My4xTDY4My44LDI3Mi4xTDY4Ny41LDI3MS41TDY5MS4yLDI3MS4xTDY5NS4xLDI3MS4wTDY5OC45LDI3MS4xTDcwMi44LDI3MS42TDcwNi42LDI3Mi4zTDcxMC40LDI3My40TDcxNC4yLDI3NC43TDcxNy44LDI3Ni4zTDcyMS40LDI3OC4xTDcyNC44LDI4MC4yTDcyOC4xLDI4Mi42TDczMS4yLDI4NS4xTDczNC4xLDI4Ny45TDczNi44LDI5MC45TDczOS4yLDI5NC4xTDc0MS40LDI5Ny40TDc0My40LDMwMC44TDc0NS4wLDMwNC40TDc0Ni40LDMwOC4xTDc0Ny41LDMxMS45TDc0OC4zLDMxNS44TDc0OC44LDMxOS43TDc0OC45LDMyMy42TDc0OC44LDMyNy42TDc0OC4zLDMzMS42TDc0Ny41LDMzNS42TDc0Ni40LDMzOS42TDc0NS4wLDM0My41TDc0My40LDM0Ny41TDc0MS40LDM1MS40TDczOS4yLDM1NS4yTDczNi44LDM1OS4wTDczNC4xLDM2Mi44TDczMS4yLDM2Ni41TDcyOC4xLDM3MC4yTDcyNC44LDM3My44TDcyMS40LDM3Ny40TDcxNy44LDM4MS4wTDcxNC4yLDM4NC40TDcxMC40LDM4Ny45TDcwNi42LDM5MS4zTDcwMi44LDM5NC43TDY5OC45LDM5OC4wTDY5NS4xLDQwMS4zTDY5MS4yLDQwNC41TDY4Ny41LDQwNy43TDY4My44LDQxMC45TDY4MC4yLDQxNC4wTDY3Ni43LDQxNy4xTDY3My40LDQyMC4yTDY3MC4xLDQyMy4yTDY2Ny4xLDQyNi4yTDY2NC4yLDQyOS4xTDY2MS41LDQzMS45TDY1OS4wLDQzNC43TDY1Ni42LDQzNy40TDY1NC41LDQ0MC4wTDY1Mi41LDQ0Mi42TDY1MC44LDQ0NS4wTDY0OS4zLDQ0Ny4zTDY0Ny45LDQ0OS41TDY0Ni43LDQ1MS42TDY0NS43LDQ1My41TDY0NC45LDQ1NS4zTDY0NC4yLDQ1Ni45TDY0My43LDQ1OC4zTDY0My4zLDQ1OS42TDY0My4wLDQ2MC43TDY0Mi44LDQ2MS42TDY0Mi43LDQ2Mi4zTDY0Mi42LDQ2Mi44TDY0Mi42LDQ2My4xTDY0Mi42LDQ2My4yTDY0Mi42LDQ2My4xTDY0Mi42LDQ2Mi44TDY0Mi41LDQ2Mi4zTDY0Mi40LDQ2MS42TDY0Mi4yLDQ2MC43TDY0MS45LDQ1OS42TDY0MS41LDQ1OC4zTDY0MS4wLDQ1Ni45TDY0MC4zLDQ1NS4zTDYzOS41LDQ1My41TDYzOC41LDQ1MS42TDYzNy4zLDQ0OS41TDYzNS45LDQ0Ny4zTDYzNC40LDQ0NS4wTDYzMi43LDQ0Mi42TDYzMC43LDQ0MC4wTDYyOC42LDQzNy40TDYyNi4yLDQzNC43TDYyMy43LDQzMS45TDYyMS4wLDQyOS4xTDYxOC4xLDQyNi4yTDYxNS4xLDQyMy4yTDYxMS44LDQyMC4yTDYwOC41LDQxNy4xTDYwNS4wLDQxNC4wTDYwMS40LDQxMC45TDU5Ny43LDQwNy43TDU5NC4wLDQwNC41TDU5MC4xLDQwMS4zTDU4Ni4zLDM5OC4wTDU4Mi40LDM5NC43TDU3OC42LDM5MS4zTDU3NC44LDM4Ny45TDU3MS4wLDM4NC40TDU2Ny40LDM4MS4wTDU2My44LDM3Ny40TDU2MC40LDM3My44TDU1Ny4xLDM3MC4yTDU1NC4wLDM2Ni41TDU1MS4xLDM2Mi44TDU0OC40LDM1OS4wTDU0Ni4wLDM1NS4yTDU0My44LDM1MS40TDU0MS44LDM0Ny41TDU0MC4yLDM0My41TDUzOC44LDMzOS42TDUzNy43LDMzNS42TDUzNi45LDMzMS42TDUzNi40LDMyNy42TDUzNi4zLDMyMy42TDUzNi40LDMxOS43TDUzNi45LDMxNS44TDUzNy43LDMxMS45TDUzOC44LDMwOC4xTDU0MC4yLDMwNC40TDU0MS44LDMwMC44TDU0My44LDI5Ny40TDU0Ni4wLDI5NC4xTDU0OC40LDI5MC45TDU1MS4xLDI4Ny45TDU1NC4wLDI4NS4xTDU1Ny4xLDI4Mi42TDU2MC40LDI4MC4yTDU2My44LDI3OC4xTDU2Ny40LDI3Ni4zTDU3MS4wLDI3NC43TDU3NC44LDI3My40TDU3OC42LDI3Mi4zTDU4Mi40LDI3MS42TDU4Ni4zLDI3MS4xTDU5MC4xLDI3MS4wTDU5NC4wLDI3MS4xTDU5Ny43LDI3MS41TDYwMS40LDI3Mi4xTDYwNS4wLDI3My4xTDYwOC41LDI3NC4yTDYxMS44LDI3NS42TDYxNS4xLDI3Ny4zTDYxOC4xLDI3OS4xTDYyMS4wLDI4MS4xTDYyMy43LDI4My4yTDYyNi4yLDI4NS41TDYyOC42LDI4Ny45TDYzMC43LDI5MC4zTDYzMi43LDI5Mi44TDYzNC40LDI5NS4zTDYzNS45LDI5Ny43TDYzNy4zLDMwMC4yTDYzOC41LDMwMi41TDYzOS41LDMwNC44TDY0MC4zLDMwNi45TDY0MS4wLDMwOC45TDY0MS41LDMxMC43TDY0MS45LDMxMi4zTDY0Mi4yLDMxMy43TDY0Mi40LDMxNC45TDY0Mi41LDMxNS44TDY0Mi42LDMxNi40TDY0Mi42LDMxNi44TDY0Mi42LDMxNy4wWiIgZmlsbD0iI0ZGRkZGRiIvPjwvZz4KPC9zdmc+Cg==" alt="88 Heartのロゴ。白地にオレンジの太枠の大きな丸、青い丸3つと右上にオレンジ縁取りのハート" />
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>事業内容</h2>
+      </div>
+      <p class="sec-lead">中心となる仕事はAI開発、SNS運用、トレンド情報の収集・発信です。AI体験講座、付き添いサービス、寄せ植え、家庭料理、庭掃除などのご相談は、内容により対応可否と料金を事前にご相談させてください。</p>
+
+      <div class="svc-grid">
+        <article class="svc ai">
+          <div class="svc-head">
+            <div>
+              <h3>AIの仕事</h3>
+              <p class="svc-sub">AI開発・SNS運用</p>
+            </div>
+            <div class="svc-tools">
+              <strong class="svc-tools-head">使用ソフト</strong>
+              <p class="svc-tools-list">Cursor（Claude Code・GPT・Gemini・Grok）、GitHub、Muse、Google、Microsoft（関数・スクリプト関係）、Photoshop、Canva</p>
+            </div>
+          </div>
+          <ul>
+            <li><b>WEBアプリ・HP作成・ツール開発</b>
+              <span>日々の作業を楽にする、WEBアプリ、業務ツール、またHP制作も行っております。</span></li>
+            <li><b>SNS運用・投稿サポート</b>
+              <span>Threads、Instagram、X、TikTok、YouTubeなど、SNSの発信と広告運用をお手伝いします。</span></li>
+            <li><b>静止画・エンタメ動画制作</b>
+              <span>SNSや店頭で使える画像・動画の制作をお手伝いします。</span></li>
+            <li><b>オリジナル音楽制作</b>
+              <span>お店やイベント、動画に合わせたオリジナル曲の制作・配信を行っています。</span></li>
+            <li><b>LINEスタンプ作成・運用</b>
+              <span>動くスタンプを含むLINEスタンプの企画・制作・販売運用を行っています。</span></li>
+          </ul>
+        </article>
+
+        <div class="svc-row">
+        <article class="svc trend">
+          <h3>トレンドの仕事</h3>
+          <p class="svc-sub">トレンド情報の収集・発信</p>
+          <ul>
+            <li><b>トレンド情報の収集</b>
+              <span>日々の流行や話題の兆しを集め、次に来るものを見つけます。</span></li>
+            <li><b>トレンド情報の発信</b>
+              <span>集めた流行や話題の兆しを、SNSなどで分かりやすくお伝えします。</span></li>
+          </ul>
+        </article>
+        <div class="consult">
+          <h3>相談にのります</h3>
+          <ul class="chips">
+            <li>AI体験講座</li>
+            <li>付き添いサービス</li>
+            <li>寄せ植え販売</li>
+            <li>出張家庭料理</li>
+            <li>作り置き代行</li>
+            <li>庭掃除代行</li>
+          </ul>
+          <p>AI体験講座は、「AIって何ができるの？」から仕事や暮らしでの使い方まで、初心者の方にも分かりやすくお伝えします。付き添いサービス、寄せ植え、家庭料理、庭掃除など暮らしのお手伝いも、内容や時期により対応できる場合があります。まずはご相談させてください。</p>
+          <p class="caution">※寄せ植え、料理関係・庭掃除は、内容により対応可否と料金を事前にご相談させてください。詳しくは下の「ご相談の際の注意事項」をご覧ください。</p>
+          <a class="btn btn-orange consult-btn" href="#contact">相談してみる</a>
+        </div>
+        </div>
+
+        <div class="notes">
+          <h3>ご相談の際の注意事項</h3>
+          <p class="notes-lead">AI体験講座、出張家庭料理・作り置き代行、庭掃除代行は、内容や場所、時期によって対応できる範囲が変わります。まずは希望内容・日時・場所をお知らせください。確認のうえ、対応できるかどうかをお返事します。</p>
+          <div class="notes-grid">
+            <div class="note">
+              <h4>AI体験講座</h4>
+              <ul>
+                <li>対象の方（初心者の方）、人数、希望するテーマをお知らせください。</li>
+                <li>会場かオンラインか、パソコンやプロジェクターなどの設備の有無を事前に確認します。</li>
+                <li>内容によっては、事前の打ち合わせや資料の準備にお時間をいただく場合があります。</li>
+              </ul>
+            </div>
+            <div class="note">
+              <h4>出張家庭料理・作り置き代行</h4>
+              <ul>
+                <li>アレルギーや苦手な食材、味付けの希望は、事前にお知らせください。</li>
+                <li>食材の用意の仕方、キッチンの設備、保存容器の有無を事前に確認します。</li>
+                <li>衛生面に配慮して調理しますが、作り置きは早めにお召し上がりください。</li>
+              </ul>
+            </div>
+            <div class="note">
+              <h4>庭掃除代行</h4>
+              <ul>
+                <li>作業の範囲（草取り、落ち葉掃除など）と、庭の広さや状態を事前に確認します。</li>
+                <li>天候により、日程を変更させていただく場合があります。</li>
+                <li>作業で出た草や枝などの処分の方法は、事前にご相談させてください。</li>
+                <li>高所での作業など、安全面で難しい内容は対応できない場合があります。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>88 Heartについて</h2>
+      </div>
+      <div class="about-in">
+        <div class="mark" aria-hidden="true"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAuMG1tIiBoZWlnaHQ9IjEwMC4wbW0iIHZpZXdCb3g9IjAgMCAxMDAwIDEwMDAiPgo8dGl0bGU+ODggSGVhcnQgbG9nbzwvdGl0bGU+CjxnIGlkPSJsb2dvIj48Y2lyY2xlIGlkPSJiaWctY2lyY2xlIiBjeD0iNTAwIiBjeT0iNTAwIiByPSI0NjAiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0ZGNkEwMCIgc3Ryb2tlLXdpZHRoPSI1MC42Ii8+PGNpcmNsZSBpZD0iY2lyY2xlLXRvcC1sZWZ0IiBjeD0iMzU3LjQiIGN5PSIzNTcuNCIgcj0iMTQyLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNDdBQiIgc3Ryb2tlLXdpZHRoPSI0MC4wIi8+PGNpcmNsZSBpZD0iY2lyY2xlLWJvdHRvbS1sZWZ0IiBjeD0iMzU3LjQiIGN5PSI2NDIuNiIgcj0iMTQyLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNDdBQiIgc3Ryb2tlLXdpZHRoPSI0MC4wIi8+PGNpcmNsZSBpZD0iY2lyY2xlLWJvdHRvbS1yaWdodCIgY3g9IjY0Mi42IiBjeT0iNjQyLjYiIHI9IjE0Mi42IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDQ3QUIiIHN0cm9rZS13aWR0aD0iNDAuMCIvPjxwYXRoIGlkPSJoZWFydCIgZD0iTTY0Mi42LDMxMS4wTDY0Mi42LDMxMC45TDY0Mi42LDMxMC4zTDY0Mi43LDMwOS40TDY0Mi45LDMwOC4xTDY0My4yLDMwNi41TDY0My42LDMwNC41TDY0NC4xLDMwMi4zTDY0NC45LDI5OS44TDY0NS44LDI5Ny4wTDY0Ny4wLDI5NC4wTDY0OC40LDI5MC45TDY1MC4wLDI4Ny42TDY1MS45LDI4NC4yTDY1NC4xLDI4MC44TDY1Ni41LDI3Ny4zTDY1OS4yLDI3My44TDY2Mi4yLDI3MC40TDY2NS40LDI2Ny4xTDY2OC45LDI2NC4wTDY3Mi43LDI2MS4wTDY3Ni44LDI1OC4yTDY4MS4wLDI1NS43TDY4NS41LDI1My40TDY5MC4yLDI1MS40TDY5NS4wLDI0OS44TDcwMC4xLDI0OC41TDcwNS4yLDI0Ny42TDcxMC41LDI0Ny4wTDcxNS44LDI0Ni45TDcyMS4yLDI0Ny4xTDcyNi41LDI0Ny43TDczMS45LDI0OC44TDczNy4yLDI1MC4yTDc0Mi40LDI1Mi4wTDc0Ny41LDI1NC4yTDc1Mi41LDI1Ni44TDc1Ny4zLDI1OS44TDc2MS44LDI2My4wTDc2Ni4yLDI2Ni42TDc3MC4yLDI3MC41TDc3NC4wLDI3NC43TDc3Ny40LDI3OS4xTDc4MC41LDI4My43TDc4My4yLDI4OC41TDc4NS41LDI5My41TDc4Ny41LDI5OC43TDc4OS4wLDMwNC4wTDc5MC4xLDMwOS4zTDc5MC43LDMxNC44TDc5MS4wLDMyMC4zTDc5MC43LDMyNS45TDc5MC4xLDMzMS40TDc4OS4wLDMzNy4wTDc4Ny41LDM0Mi42TDc4NS41LDM0OC4xTDc4My4yLDM1My42TDc4MC41LDM1OS4wTDc3Ny40LDM2NC40TDc3NC4wLDM2OS43TDc3MC4yLDM3NS4wTDc2Ni4yLDM4MC4yTDc2MS44LDM4NS4zTDc1Ny4zLDM5MC40TDc1Mi41LDM5NS40TDc0Ny41LDQwMC4zTDc0Mi40LDQwNS4yTDczNy4yLDQxMC4wTDczMS45LDQxNC43TDcyNi41LDQxOS40TDcyMS4yLDQyNC4xTDcxNS44LDQyOC42TDcxMC41LDQzMy4yTDcwNS4yLDQzNy43TDcwMC4xLDQ0Mi4xTDY5NS4wLDQ0Ni41TDY5MC4yLDQ1MC44TDY4NS41LDQ1NS4xTDY4MS4wLDQ1OS4zTDY3Ni44LDQ2My40TDY3Mi43LDQ2Ny41TDY2OC45LDQ3MS40TDY2NS40LDQ3NS4zTDY2Mi4yLDQ3OS4xTDY1OS4yLDQ4Mi44TDY1Ni41LDQ4Ni4zTDY1NC4xLDQ4OS43TDY1MS45LDQ5Mi45TDY1MC4wLDQ5Ni4wTDY0OC40LDQ5OC44TDY0Ny4wLDUwMS41TDY0NS44LDUwNC4wTDY0NC45LDUwNi4yTDY0NC4xLDUwOC4yTDY0My42LDUxMC4wTDY0My4yLDUxMS41TDY0Mi45LDUxMi44TDY0Mi43LDUxMy44TDY0Mi42LDUxNC41TDY0Mi42LDUxNC45TDY0Mi42LDUxNS4wTDY0Mi42LDUxNC45TDY0Mi42LDUxNC41TDY0Mi41LDUxMy44TDY0Mi4zLDUxMi44TDY0Mi4wLDUxMS41TDY0MS42LDUxMC4wTDY0MS4xLDUwOC4yTDY0MC4zLDUwNi4yTDYzOS40LDUwNC4wTDYzOC4yLDUwMS41TDYzNi44LDQ5OC44TDYzNS4yLDQ5Ni4wTDYzMy4zLDQ5Mi45TDYzMS4xLDQ4OS43TDYyOC43LDQ4Ni4zTDYyNi4wLDQ4Mi44TDYyMy4wLDQ3OS4xTDYxOS44LDQ3NS4zTDYxNi4zLDQ3MS40TDYxMi41LDQ2Ny41TDYwOC40LDQ2My40TDYwNC4yLDQ1OS4zTDU5OS43LDQ1NS4xTDU5NS4wLDQ1MC44TDU5MC4yLDQ0Ni41TDU4NS4xLDQ0Mi4xTDU4MC4wLDQzNy43TDU3NC43LDQzMy4yTDU2OS40LDQyOC42TDU2NC4wLDQyNC4xTDU1OC43LDQxOS40TDU1My4zLDQxNC43TDU0OC4wLDQxMC4wTDU0Mi44LDQwNS4yTDUzNy43LDQwMC4zTDUzMi43LDM5NS40TDUyNy45LDM5MC40TDUyMy40LDM4NS4zTDUxOS4wLDM4MC4yTDUxNS4wLDM3NS4wTDUxMS4yLDM2OS43TDUwNy44LDM2NC40TDUwNC43LDM1OS4wTDUwMi4wLDM1My42TDQ5OS43LDM0OC4xTDQ5Ny43LDM0Mi42TDQ5Ni4yLDMzNy4wTDQ5NS4xLDMzMS40TDQ5NC41LDMyNS45TDQ5NC4yLDMyMC4zTDQ5NC41LDMxNC44TDQ5NS4xLDMwOS4zTDQ5Ni4yLDMwNC4wTDQ5Ny43LDI5OC43TDQ5OS43LDI5My41TDUwMi4wLDI4OC41TDUwNC43LDI4My43TDUwNy44LDI3OS4xTDUxMS4yLDI3NC43TDUxNS4wLDI3MC41TDUxOS4wLDI2Ni42TDUyMy40LDI2My4wTDUyNy45LDI1OS44TDUzMi43LDI1Ni44TDUzNy43LDI1NC4yTDU0Mi44LDI1Mi4wTDU0OC4wLDI1MC4yTDU1My4zLDI0OC44TDU1OC43LDI0Ny43TDU2NC4wLDI0Ny4xTDU2OS40LDI0Ni45TDU3NC43LDI0Ny4wTDU4MC4wLDI0Ny42TDU4NS4xLDI0OC41TDU5MC4yLDI0OS44TDU5NS4wLDI1MS40TDU5OS43LDI1My40TDYwNC4yLDI1NS43TDYwOC40LDI1OC4yTDYxMi41LDI2MS4wTDYxNi4zLDI2NC4wTDYxOS44LDI2Ny4xTDYyMy4wLDI3MC40TDYyNi4wLDI3My44TDYyOC43LDI3Ny4zTDYzMS4xLDI4MC44TDYzMy4zLDI4NC4yTDYzNS4yLDI4Ny42TDYzNi44LDI5MC45TDYzOC4yLDI5NC4wTDYzOS40LDI5Ny4wTDY0MC4zLDI5OS44TDY0MS4xLDMwMi4zTDY0MS42LDMwNC41TDY0Mi4wLDMwNi41TDY0Mi4zLDMwOC4xTDY0Mi41LDMwOS40TDY0Mi42LDMxMC4zTDY0Mi42LDMxMC45TDY0Mi42LDMxMS4wWiIgZmlsbD0iI0ZGNkEwMCIvPjxwYXRoIGlkPSJoZWFydC1pbm5lciIgZD0iTTY0Mi42LDMxNy4wTDY0Mi42LDMxNi44TDY0Mi42LDMxNi40TDY0Mi43LDMxNS44TDY0Mi44LDMxNC45TDY0My4wLDMxMy43TDY0My4zLDMxMi4zTDY0My43LDMxMC43TDY0NC4yLDMwOC45TDY0NC45LDMwNi45TDY0NS43LDMwNC44TDY0Ni43LDMwMi41TDY0Ny45LDMwMC4yTDY0OS4zLDI5Ny43TDY1MC44LDI5NS4zTDY1Mi41LDI5Mi44TDY1NC41LDI5MC4zTDY1Ni42LDI4Ny45TDY1OS4wLDI4NS41TDY2MS41LDI4My4yTDY2NC4yLDI4MS4xTDY2Ny4xLDI3OS4xTDY3MC4xLDI3Ny4zTDY3My40LDI3NS42TDY3Ni43LDI3NC4yTDY4MC4yLDI3My4xTDY4My44LDI3Mi4xTDY4Ny41LDI3MS41TDY5MS4yLDI3MS4xTDY5NS4xLDI3MS4wTDY5OC45LDI3MS4xTDcwMi44LDI3MS42TDcwNi42LDI3Mi4zTDcxMC40LDI3My40TDcxNC4yLDI3NC43TDcxNy44LDI3Ni4zTDcyMS40LDI3OC4xTDcyNC44LDI4MC4yTDcyOC4xLDI4Mi42TDczMS4yLDI4NS4xTDczNC4xLDI4Ny45TDczNi44LDI5MC45TDczOS4yLDI5NC4xTDc0MS40LDI5Ny40TDc0My40LDMwMC44TDc0NS4wLDMwNC40TDc0Ni40LDMwOC4xTDc0Ny41LDMxMS45TDc0OC4zLDMxNS44TDc0OC44LDMxOS43TDc0OC45LDMyMy42TDc0OC44LDMyNy42TDc0OC4zLDMzMS42TDc0Ny41LDMzNS42TDc0Ni40LDMzOS42TDc0NS4wLDM0My41TDc0My40LDM0Ny41TDc0MS40LDM1MS40TDczOS4yLDM1NS4yTDczNi44LDM1OS4wTDczNC4xLDM2Mi44TDczMS4yLDM2Ni41TDcyOC4xLDM3MC4yTDcyNC44LDM3My44TDcyMS40LDM3Ny40TDcxNy44LDM4MS4wTDcxNC4yLDM4NC40TDcxMC40LDM4Ny45TDcwNi42LDM5MS4zTDcwMi44LDM5NC43TDY5OC45LDM5OC4wTDY5NS4xLDQwMS4zTDY5MS4yLDQwNC41TDY4Ny41LDQwNy43TDY4My44LDQxMC45TDY4MC4yLDQxNC4wTDY3Ni43LDQxNy4xTDY3My40LDQyMC4yTDY3MC4xLDQyMy4yTDY2Ny4xLDQyNi4yTDY2NC4yLDQyOS4xTDY2MS41LDQzMS45TDY1OS4wLDQzNC43TDY1Ni42LDQzNy40TDY1NC41LDQ0MC4wTDY1Mi41LDQ0Mi42TDY1MC44LDQ0NS4wTDY0OS4zLDQ0Ny4zTDY0Ny45LDQ0OS41TDY0Ni43LDQ1MS42TDY0NS43LDQ1My41TDY0NC45LDQ1NS4zTDY0NC4yLDQ1Ni45TDY0My43LDQ1OC4zTDY0My4zLDQ1OS42TDY0My4wLDQ2MC43TDY0Mi44LDQ2MS42TDY0Mi43LDQ2Mi4zTDY0Mi42LDQ2Mi44TDY0Mi42LDQ2My4xTDY0Mi42LDQ2My4yTDY0Mi42LDQ2My4xTDY0Mi42LDQ2Mi44TDY0Mi41LDQ2Mi4zTDY0Mi40LDQ2MS42TDY0Mi4yLDQ2MC43TDY0MS45LDQ1OS42TDY0MS41LDQ1OC4zTDY0MS4wLDQ1Ni45TDY0MC4zLDQ1NS4zTDYzOS41LDQ1My41TDYzOC41LDQ1MS42TDYzNy4zLDQ0OS41TDYzNS45LDQ0Ny4zTDYzNC40LDQ0NS4wTDYzMi43LDQ0Mi42TDYzMC43LDQ0MC4wTDYyOC42LDQzNy40TDYyNi4yLDQzNC43TDYyMy43LDQzMS45TDYyMS4wLDQyOS4xTDYxOC4xLDQyNi4yTDYxNS4xLDQyMy4yTDYxMS44LDQyMC4yTDYwOC41LDQxNy4xTDYwNS4wLDQxNC4wTDYwMS40LDQxMC45TDU5Ny43LDQwNy43TDU5NC4wLDQwNC41TDU5MC4xLDQwMS4zTDU4Ni4zLDM5OC4wTDU4Mi40LDM5NC43TDU3OC42LDM5MS4zTDU3NC44LDM4Ny45TDU3MS4wLDM4NC40TDU2Ny40LDM4MS4wTDU2My44LDM3Ny40TDU2MC40LDM3My44TDU1Ny4xLDM3MC4yTDU1NC4wLDM2Ni41TDU1MS4xLDM2Mi44TDU0OC40LDM1OS4wTDU0Ni4wLDM1NS4yTDU0My44LDM1MS40TDU0MS44LDM0Ny41TDU0MC4yLDM0My41TDUzOC44LDMzOS42TDUzNy43LDMzNS42TDUzNi45LDMzMS42TDUzNi40LDMyNy42TDUzNi4zLDMyMy42TDUzNi40LDMxOS43TDUzNi45LDMxNS44TDUzNy43LDMxMS45TDUzOC44LDMwOC4xTDU0MC4yLDMwNC40TDU0MS44LDMwMC44TDU0My44LDI5Ny40TDU0Ni4wLDI5NC4xTDU0OC40LDI5MC45TDU1MS4xLDI4Ny45TDU1NC4wLDI4NS4xTDU1Ny4xLDI4Mi42TDU2MC40LDI4MC4yTDU2My44LDI3OC4xTDU2Ny40LDI3Ni4zTDU3MS4wLDI3NC43TDU3NC44LDI3My40TDU3OC42LDI3Mi4zTDU4Mi40LDI3MS42TDU4Ni4zLDI3MS4xTDU5MC4xLDI3MS4wTDU5NC4wLDI3MS4xTDU5Ny43LDI3MS41TDYwMS40LDI3Mi4xTDYwNS4wLDI3My4xTDYwOC41LDI3NC4yTDYxMS44LDI3NS42TDYxNS4xLDI3Ny4zTDYxOC4xLDI3OS4xTDYyMS4wLDI4MS4xTDYyMy43LDI4My4yTDYyNi4yLDI4NS41TDYyOC42LDI4Ny45TDYzMC43LDI5MC4zTDYzMi43LDI5Mi44TDYzNC40LDI5NS4zTDYzNS45LDI5Ny43TDYzNy4zLDMwMC4yTDYzOC41LDMwMi41TDYzOS41LDMwNC44TDY0MC4zLDMwNi45TDY0MS4wLDMwOC45TDY0MS41LDMxMC43TDY0MS45LDMxMi4zTDY0Mi4yLDMxMy43TDY0Mi40LDMxNC45TDY0Mi41LDMxNS44TDY0Mi42LDMxNi40TDY0Mi42LDMxNi44TDY0Mi42LDMxNy4wWiIgZmlsbD0iI0ZGRkZGRiIvPjwvZz4KPC9zdmc+Cg==" alt="" /></div>
+        <div>
+          <p>
+            AIを使いこなす新しい働き方と、
+            料理をする暮らしの手仕事。
+            その両方を持ち寄って生まれたのが、88 Heartです。
+          </p>
+          <p>
+            「AIは難しそう」と感じる方にも、「ちょっと手を貸してほしい」という方にも、
+            気軽に声をかけてもらえる存在でありたいと思っています。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>事業概要</h2>
+      </div>
+      <p class="sec-lead">88 Heartの概要です。</p>
+      <table>
+        <tr><th>屋号</th><td>AI 88 Heart（エーアイ ハチハチ ハート）</td></tr>
+        <tr><th>会社設立日</th><td>2026年12月26日</td></tr>
+        <tr><th>所在地</th><td>埼玉県所沢市</td></tr>
+        <tr><th>事業内容</th><td>AI体験講座、付き添いサービス、寄せ植え販売、出張家庭料理、作り置き代行、庭掃除などもご相談にのります。※寄せ植え、料理関係・庭掃除は、内容により対応可否と料金を事前にご相談させてください。</td></tr>
+        <tr><th>メール</th><td><a href="mailto:info@ai-88-heart.com">info@ai-88-heart.com</a></td></tr>
+        <tr><th>YouTube</th><td><a href="https://www.youtube.com/@88hearttoko" target="_blank" rel="noopener">@88hearttoko</a></td></tr>
+        <tr><th>Threads</th><td><a href="https://www.threads.com/@88heart.toko" target="_blank" rel="noopener">@88heart.toko</a></td></tr>
+        <tr><th>Instagram</th><td><a href="https://www.instagram.com/88heart.toko/" target="_blank" rel="noopener">@88heart.toko</a></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>お問い合わせ</h2>
+      </div>
+      <p class="sec-lead">ご相談・ご依頼は、メールでお気軽にどうぞ。※寄せ植え、料理関係・庭掃除は、内容により対応可否と料金を事前にご相談させてください。内容を確認して折り返しご連絡します。</p>
+      <div class="contact-cards">
+        <article class="ccard">
+          <h3>メールで相談する</h3>
+          <p>AI開発、SNS運用、トレンド情報のことや、AI体験講座、付き添いサービス、寄せ植え、家庭料理、庭掃除のご相談など、まずはメールでお聞かせください。</p>
+          <p class="addr"><a href="mailto:info@ai-88-heart.com?subject=88%20Heart%E3%81%B8%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">info@ai-88-heart.com</a></p>
+          <div class="copy-row">
+            <a class="btn btn-orange" href="mailto:info@ai-88-heart.com?subject=88%20Heart%E3%81%B8%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">メールを送る</a>
+            <button class="btn-copy" id="copyMail" type="button">アドレスをコピー</button>
+            <span class="copied" id="copiedMsg" role="status">コピーしました</span>
+          </div>
+        </article>
+        <article class="ccard sns">
+          <div class="ccard-main">
+            <h3>YouTubeで見る</h3>
+            <p>動画の発信はYouTubeで行っています。</p>
+            <p class="addr"><a href="https://www.youtube.com/@88hearttoko" target="_blank" rel="noopener">@88hearttoko</a></p>
+            <div class="copy-row">
+              <a class="btn btn-white" href="https://www.youtube.com/@88hearttoko" target="_blank" rel="noopener">YouTubeを開く</a>
+            </div>
+          </div>
+          <a class="qr" href="https://www.youtube.com/@88hearttoko" target="_blank" rel="noopener" aria-label="YouTube @88hearttoko を開く"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOTYiIGhlaWdodD0iMjk2IiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoOCkiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoMzd2MzdoLTM3eiIvPjxwYXRoIGNsYXNzPSJxcmxpbmUiIHN0cm9rZT0iIzAwNDdhYiIgZD0iTTQgNC41aDdtMiAwaDRtMSAwaDFtMSAwaDRtMiAwaDdtLTI5IDFoMW01IDBoMW0xIDBoMW0zIDBoMm0xIDBoNm0xIDBoMW01IDBoMW0tMjkgMWgxbTEgMGgzbTEgMGgxbTMgMGgzbTEgMGgybTMgMGgxbTIgMGgxbTEgMGgzbTEgMGgxbS0yOSAxaDFtMSAwaDNtMSAwaDFtMiAwaDFtMSAwaDNtOCAwaDFtMSAwaDNtMSAwaDFtLTI5IDFoMW0xIDBoM20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoNG0xIDBoM20yIDBoMW0xIDBoM20xIDBoMW0tMjkgMWgxbTUgMGgxbTIgMGgxbTEgMGgybTEgMGgzbTEgMGgzbTEgMGgxbTUgMGgxbS0yOSAxaDdtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDdtLTIwIDFoMW0xIDBoMW01IDBoMm0tMTkgMWgxbTEgMGgxbTEgMGgxbTEgMGgxbTIgMGgxbTIgMGgxbTIgMGgybTMgMGgxbTMgMGgxbTIgMGgxbS0yOCAxaDRtMSAwaDFtMSAwaDFtNSAwaDFtMiAwaDJtMiAwaDFtMSAwaDFtMiAwaDFtMiAwaDFtLTI4IDFoMm0xIDBoMW0xIDBoM201IDBoMW0zIDBoMW0xIDBoMW01IDBoM20tMjkgMWgybTIgMGgybTEgMGgxbTUgMGgybTEgMGgybTIgMGgxbTMgMGgxbTIgMGgxbS0yOCAxaDFtMiAwaDJtMSAwaDFtMSAwaDFtMiAwaDFtMiAwaDltMiAwaDFtMSAwaDJtLTI4IDFoMW0xIDBoMW0zIDBoMm0xIDBoMm0yIDBoMW0xIDBoMW0xIDBoMW0yIDBoM20xIDBoMW0yIDBoMW0tMjcgMWgxbTMgMGgxbTIgMGgxbTEgMGgzbTIgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbTEgMGgxbTEgMGgybS0yNiAxaDJtMiAwaDRtMSAwaDFtMiAwaDNtMSAwaDJtMSAwaDFtMiAwaDFtMSAwaDFtLTI2IDFoMW0yIDBoMm0yIDBoMW0xIDBoMW01IDBoMm0xIDBoNG0xIDBoMW0xIDBoMm0tMjggMWgxbTIgMGgybTQgMGgxbTEgMGgybTIgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTIgMGgybTEgMGgxbS0yOSAxaDFtMSAwaDFtMSAwaDNtMiAwaDNtMiAwaDFtMSAwaDFtMSAwaDFtMSAwaDRtMyAwaDJtLTI4IDFoMW0yIDBoMW0yIDBoMW0yIDBoMW0xIDBoNm03IDBoMW0xIDBoMW0tMjggMWgxbTEgMGgxbTEgMGgzbTEgMGgybTEgMGgxbTIgMGgxbTIgMGgxbTIgMGg1bS0xNyAxaDFtMiAwaDJtMSAwaDFtMSAwaDFtMiAwaDJtMyAwaDFtMSAwaDNtLTI5IDFoN20zIDBoMW0yIDBoMW0yIDBoMW0xIDBoM20xIDBoMW0xIDBoMm0xIDBoMm0tMjkgMWgxbTUgMGgxbTIgMGgybTEgMGgxbTQgMGgxbTIgMGgxbTMgMGgybTEgMGgxbS0yOCAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMSAwaDFtNiAwaDFtMiAwaDVtMiAwaDJtLTI5IDFoMW0xIDBoM20xIDBoMW0yIDBoMm0yIDBoMW0yIDBoMm02IDBoMW0xIDBoM20tMjkgMWgxbTEgMGgzbTEgMGgxbTEgMGgzbTEgMGgybTUgMGgzbTEgMGgzbTIgMGgxbS0yOSAxaDFtNSAwaDFtMiAwaDNtMyAwaDFtMSAwaDJtMSAwaDFtMyAwaDFtMiAwaDFtLTI4IDFoN20xIDBoMm0xIDBoMm0xIDBoMW0xIDBoMm0xIDBoMm0xIDBoNG0xIDBoMiIvPjwvZz48L3N2Zz4K" alt="YouTube @88hearttoko へのQRコード" width="132" height="132" /></a>
+        </article>
+        <article class="ccard sns">
+          <div class="ccard-main">
+            <h3>Threadsで見る・連絡する</h3>
+            <p>日々の発信はThreadsでも行っています。</p>
+            <p class="addr"><a href="https://www.threads.com/@88heart.toko" target="_blank" rel="noopener">@88heart.toko</a></p>
+            <div class="copy-row">
+              <a class="btn btn-white" href="https://www.threads.com/@88heart.toko" target="_blank" rel="noopener">Threadsを開く</a>
+            </div>
+          </div>
+          <a class="qr" href="https://www.threads.com/@88heart.toko" target="_blank" rel="noopener" aria-label="Threads @88heart.toko を開く"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOTYiIGhlaWdodD0iMjk2IiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoOCkiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoMzd2MzdoLTM3eiIvPjxwYXRoIGNsYXNzPSJxcmxpbmUiIHN0cm9rZT0iIzAwNDdhYiIgZD0iTTQgNC41aDdtMSAwaDFtMiAwaDFtMSAwaDFtMiAwaDVtMSAwaDdtLTI5IDFoMW01IDBoMW0xIDBoMm0zIDBoMW0yIDBoM20zIDBoMW01IDBoMW0tMjkgMWgxbTEgMGgzbTEgMGgxbTIgMGgxbTEgMGg2bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS0yOSAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtOCAwaDNtMiAwaDFtMSAwaDNtMSAwaDFtLTI5IDFoMW0xIDBoM20xIDBoMW0yIDBoM20yIDBoM20yIDBoMW0yIDBoMW0xIDBoM20xIDBoMW0tMjkgMWgxbTUgMGgxbTIgMGgxbTEgMGgxbTEgMGgxbTMgMGg0bTEgMGgxbTUgMGgxbS0yOSAxaDdtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDdtLTIxIDFoMW0xIDBoM20xIDBoN20tMjEgMWgxbTEgMGgybTEgMGgzbTMgMGgzbTEgMGgybTEgMGgybTIgMGgxbTIgMGgxbTEgMGgybS0yOSAxaDFtMSAwaDFtNCAwaDNtMiAwaDJtMiAwaDFtMSAwaDNtMSAwaDNtMyAwaDFtLTI4IDFoMW0yIDBoMW0xIDBoNm0xIDBoMW0zIDBoMW0yIDBoMm0xIDBoMm0xIDBoMm0tMjggMWgybTEgMGgybTMgMGg0bTggMGgxbTEgMGgzbTMgMGgxbS0yOSAxaDNtMyAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDZtNSAwaDJtLTI3IDFoMW0xIDBoMW0xIDBoMm00IDBoMW0xIDBoMW0xIDBoM20xIDBoM20xIDBoMm0yIDBoM20tMjggMWgybTIgMGg0bTEgMGgybTEgMGgxbTIgMGgxbTIgMGgybTIgMGgybTEgMGgzbS0yOSAxaDJtMSAwaDJtNCAwaDFtNCAwaDFtMSAwaDFtMSAwaDJtMSAwaDFtMSAwaDJtMiAwaDFtLTIyIDFoMW0yIDBoMm0xIDBoMW0xIDBoMm01IDBoMW0yIDBoMm0xIDBoMW0tMjYgMWgzbTIgMGgybTEgMGgzbTEgMGg1bTEgMGgybTEgMGgxbTEgMGgzbS0yOCAxaDFtNCAwaDJtMSAwaDFtMiAwaDFtMSAwaDNtMiAwaDFtMiAwaDFtMSAwaDFtMiAwaDFtLTI1IDFoMm00IDBoMW0xIDBoNW0xIDBoMm00IDBoMW0zIDBoMW0tMjYgMWgxbTIgMGgzbTEgMGgzbTEgMGgzbTIgMGgxMG0tMTkgMWgzbTEgMGgxbTMgMGgzbTEgMGgxbTMgMGg1bS0yOSAxaDdtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMiAwaDFtMSAwaDJtMSAwaDFtMSAwaDJtMSAwaDFtLTI4IDFoMW01IDBoMW0xIDBoNG0xIDBoNG0zIDBoMW0zIDBoMm0xIDBoMm0tMjkgMWgxbTEgMGgzbTEgMGgxbTggMGgzbTIgMGg1bTEgMGgxbS0yNyAxaDFtMSAwaDNtMSAwaDFtMSAwaDNtMSAwaDJtMSAwaDNtMSAwaDNtMiAwaDJtMiAwaDFtLTI5IDFoMW0xIDBoM20xIDBoMW0xIDBoNm00IDBoMm0zIDBoMW0yIDBoMW0xIDBoMW0tMjkgMWgxbTUgMGgxbTIgMGgxbTUgMGgxbTQgMGgxbTIgMGgxbTEgMGgxbTEgMGgxbS0yOCAxaDdtMSAwaDRtMiAwaDFtMyAwaDRtMyAwaDFtMSAwaDEiLz48L2c+PC9zdmc+Cg==" alt="Threads @88heart.toko へのQRコード" width="132" height="132" /></a>
+        </article>
+        <article class="ccard sns">
+          <div class="ccard-main">
+            <h3>Instagramで見る・連絡する</h3>
+            <p>日々の発信はInstagramでも行っています。ダイレクトメッセージでのご相談も受け付けています。</p>
+            <p class="addr"><a href="https://www.instagram.com/88heart.toko/" target="_blank" rel="noopener">@88heart.toko</a></p>
+            <div class="copy-row">
+              <a class="btn btn-white" href="https://www.instagram.com/88heart.toko/" target="_blank" rel="noopener">Instagramを開く</a>
+            </div>
+          </div>
+          <a class="qr" href="https://www.instagram.com/88heart.toko/" target="_blank" rel="noopener" aria-label="Instagram @88heart.toko を開く"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOTYiIGhlaWdodD0iMjk2IiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoOCkiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoMzd2MzdoLTM3eiIvPjxwYXRoIGNsYXNzPSJxcmxpbmUiIHN0cm9rZT0iIzAwNDdhYiIgZD0iTTQgNC41aDdtMSAwaDJtMSAwaDNtMiAwaDFtMSAwaDNtMSAwaDdtLTI5IDFoMW01IDBoMW0xIDBoMm0xIDBoMW0xIDBoMm0xIDBoMW0zIDBoMW0xIDBoMW01IDBoMW0tMjkgMWgxbTEgMGgzbTEgMGgxbTMgMGgxbTEgMGg0bTIgMGgxbTEgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS0yOSAxaDFtMSAwaDNtMSAwaDFtMSAwaDJtMyAwaDJtMiAwaDFtMSAwaDFtMiAwaDFtMSAwaDNtMSAwaDFtLTI5IDFoMW0xIDBoM20xIDBoMW0yIDBoMW0yIDBoNW0yIDBoMm0xIDBoMW0xIDBoM20xIDBoMW0tMjkgMWgxbTUgMGgxbTIgMGgybTEgMGgxbTEgMGgxbTEgMGg1bTEgMGgxbTUgMGgxbS0yOSAxaDdtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDdtLTIxIDFoMW0zIDBoMW0zIDBoM20tMTkgMWgxbTEgMGgybTEgMGgzbTkgMGgybTMgMGgxbTIgMGgxbTEgMGgybS0yOSAxaDFtMiAwaDFtNiAwaDRtMiAwaDltMyAwaDFtLTI4IDFoMW0zIDBoMm0xIDBoMm0xIDBoMW0xIDBoMW0zIDBoMm0zIDBoM20xIDBoMm0tMjggMWgybTIgMGgybTUgMGg1bTIgMGgybTEgMGg0bTMgMGgxbS0yNyAxaDFtMSAwaDVtMiAwaDJtNCAwaDJtNiAwaDJtLTIzIDFoMm00IDBoM20xIDBoMm0zIDBoMW0yIDBoMm0yIDBoM20tMjkgMWgxbTEgMGgxbTIgMGgybTIgMGgzbTEgMGgxbTIgMGg0bTEgMGgxbTEgMGgybTEgMGgzbS0yOSAxaDJtMSAwaDJtNCAwaDJtNCAwaDJtMiAwaDFtMSAwaDRtMiAwaDFtLTI4IDFoMW0xIDBoMW0xIDBoM20xIDBoMW0xIDBoMm0yIDBoMW0xIDBoMW00IDBoMW0yIDBoMm0xIDBoMW0tMTkgMWgxbTEgMGgybTIgMGgxbTEgMGgybTEgMGgybTEgMGgxbTEgMGgzbS0yOCAxaDFtMyAwaDNtMSAwaDJtMSAwaDVtMiAwaDFtMSAwaDJtMSAwaDFtMiAwaDFtLTI1IDFoMW0xIDBoMW02IDBoNW0xIDBoMW0xIDBoMW0xIDBoMm0zIDBoMW0tMjYgMWgxbTEgMGgxbTIgMGgxbTQgMGgxbTEgMGgybTIgMGgxbTEgMGg4bS0xOSAxaDJtMiAwaDFtMyAwaDJtMiAwaDFtMyAwaDVtLTI5IDFoN20xIDBoMm0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMm0xIDBoMW0xIDBoMm0xIDBoMW0tMjggMWgxbTUgMGgxbTEgMGgybTEgMGg0bTEgMGgxbTMgMGgxbTMgMGgybTEgMGgxbS0yOCAxaDFtMSAwaDNtMSAwaDFtNCAwaDJtMiAwaDFtMSAwaDFtMiAwaDVtMSAwaDFtLTI3IDFoMW0xIDBoM20xIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0yIDBoM20yIDBoMm0yIDBoMW0tMjkgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTMgMGgxbTYgMGgxbTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbS0yOSAxaDFtNSAwaDFtNCAwaDJtMSAwaDNtMSAwaDFtMSAwaDFtMiAwaDFtMSAwaDFtMSAwaDFtLTI4IDFoN20xIDBoMW0xIDBoMW0xIDBoMm00IDBoM200IDBoMW0xIDBoMSIvPjwvZz48L3N2Zz4K" alt="Instagram @88heart.toko へのQRコード" width="132" height="132" /></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-in">
+      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAuMG1tIiBoZWlnaHQ9IjEwMC4wbW0iIHZpZXdCb3g9IjAgMCAxMDAwIDEwMDAiPgo8dGl0bGU+ODggSGVhcnQgbG9nbzwvdGl0bGU+CjxnIGlkPSJsb2dvIj48Y2lyY2xlIGlkPSJiaWctY2lyY2xlIiBjeD0iNTAwIiBjeT0iNTAwIiByPSI0NjAiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0ZGNkEwMCIgc3Ryb2tlLXdpZHRoPSI1MC42Ii8+PGNpcmNsZSBpZD0iY2lyY2xlLXRvcC1sZWZ0IiBjeD0iMzU3LjQiIGN5PSIzNTcuNCIgcj0iMTQyLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNDdBQiIgc3Ryb2tlLXdpZHRoPSI0MC4wIi8+PGNpcmNsZSBpZD0iY2lyY2xlLWJvdHRvbS1sZWZ0IiBjeD0iMzU3LjQiIGN5PSI2NDIuNiIgcj0iMTQyLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNDdBQiIgc3Ryb2tlLXdpZHRoPSI0MC4wIi8+PGNpcmNsZSBpZD0iY2lyY2xlLWJvdHRvbS1yaWdodCIgY3g9IjY0Mi42IiBjeT0iNjQyLjYiIHI9IjE0Mi42IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDQ3QUIiIHN0cm9rZS13aWR0aD0iNDAuMCIvPjxwYXRoIGlkPSJoZWFydCIgZD0iTTY0Mi42LDMxMS4wTDY0Mi42LDMxMC45TDY0Mi42LDMxMC4zTDY0Mi43LDMwOS40TDY0Mi45LDMwOC4xTDY0My4yLDMwNi41TDY0My42LDMwNC41TDY0NC4xLDMwMi4zTDY0NC45LDI5OS44TDY0NS44LDI5Ny4wTDY0Ny4wLDI5NC4wTDY0OC40LDI5MC45TDY1MC4wLDI4Ny42TDY1MS45LDI4NC4yTDY1NC4xLDI4MC44TDY1Ni41LDI3Ny4zTDY1OS4yLDI3My44TDY2Mi4yLDI3MC40TDY2NS40LDI2Ny4xTDY2OC45LDI2NC4wTDY3Mi43LDI2MS4wTDY3Ni44LDI1OC4yTDY4MS4wLDI1NS43TDY4NS41LDI1My40TDY5MC4yLDI1MS40TDY5NS4wLDI0OS44TDcwMC4xLDI0OC41TDcwNS4yLDI0Ny42TDcxMC41LDI0Ny4wTDcxNS44LDI0Ni45TDcyMS4yLDI0Ny4xTDcyNi41LDI0Ny43TDczMS45LDI0OC44TDczNy4yLDI1MC4yTDc0Mi40LDI1Mi4wTDc0Ny41LDI1NC4yTDc1Mi41LDI1Ni44TDc1Ny4zLDI1OS44TDc2MS44LDI2My4wTDc2Ni4yLDI2Ni42TDc3MC4yLDI3MC41TDc3NC4wLDI3NC43TDc3Ny40LDI3OS4xTDc4MC41LDI4My43TDc4My4yLDI4OC41TDc4NS41LDI5My41TDc4Ny41LDI5OC43TDc4OS4wLDMwNC4wTDc5MC4xLDMwOS4zTDc5MC43LDMxNC44TDc5MS4wLDMyMC4zTDc5MC43LDMyNS45TDc5MC4xLDMzMS40TDc4OS4wLDMzNy4wTDc4Ny41LDM0Mi42TDc4NS41LDM0OC4xTDc4My4yLDM1My42TDc4MC41LDM1OS4wTDc3Ny40LDM2NC40TDc3NC4wLDM2OS43TDc3MC4yLDM3NS4wTDc2Ni4yLDM4MC4yTDc2MS44LDM4NS4zTDc1Ny4zLDM5MC40TDc1Mi41LDM5NS40TDc0Ny41LDQwMC4zTDc0Mi40LDQwNS4yTDczNy4yLDQxMC4wTDczMS45LDQxNC43TDcyNi41LDQxOS40TDcyMS4yLDQyNC4xTDcxNS44LDQyOC42TDcxMC41LDQzMy4yTDcwNS4yLDQzNy43TDcwMC4xLDQ0Mi4xTDY5NS4wLDQ0Ni41TDY5MC4yLDQ1MC44TDY4NS41LDQ1NS4xTDY4MS4wLDQ1OS4zTDY3Ni44LDQ2My40TDY3Mi43LDQ2Ny41TDY2OC45LDQ3MS40TDY2NS40LDQ3NS4zTDY2Mi4yLDQ3OS4xTDY1OS4yLDQ4Mi44TDY1Ni41LDQ4Ni4zTDY1NC4xLDQ4OS43TDY1MS45LDQ5Mi45TDY1MC4wLDQ5Ni4wTDY0OC40LDQ5OC44TDY0Ny4wLDUwMS41TDY0NS44LDUwNC4wTDY0NC45LDUwNi4yTDY0NC4xLDUwOC4yTDY0My42LDUxMC4wTDY0My4yLDUxMS41TDY0Mi45LDUxMi44TDY0Mi43LDUxMy44TDY0Mi42LDUxNC41TDY0Mi42LDUxNC45TDY0Mi42LDUxNS4wTDY0Mi42LDUxNC45TDY0Mi42LDUxNC41TDY0Mi41LDUxMy44TDY0Mi4zLDUxMi44TDY0Mi4wLDUxMS41TDY0MS42LDUxMC4wTDY0MS4xLDUwOC4yTDY0MC4zLDUwNi4yTDYzOS40LDUwNC4wTDYzOC4yLDUwMS41TDYzNi44LDQ5OC44TDYzNS4yLDQ5Ni4wTDYzMy4zLDQ5Mi45TDYzMS4xLDQ4OS43TDYyOC43LDQ4Ni4zTDYyNi4wLDQ4Mi44TDYyMy4wLDQ3OS4xTDYxOS44LDQ3NS4zTDYxNi4zLDQ3MS40TDYxMi41LDQ2Ny41TDYwOC40LDQ2My40TDYwNC4yLDQ1OS4zTDU5OS43LDQ1NS4xTDU5NS4wLDQ1MC44TDU5MC4yLDQ0Ni41TDU4NS4xLDQ0Mi4xTDU4MC4wLDQzNy43TDU3NC43LDQzMy4yTDU2OS40LDQyOC42TDU2NC4wLDQyNC4xTDU1OC43LDQxOS40TDU1My4zLDQxNC43TDU0OC4wLDQxMC4wTDU0Mi44LDQwNS4yTDUzNy43LDQwMC4zTDUzMi43LDM5NS40TDUyNy45LDM5MC40TDUyMy40LDM4NS4zTDUxOS4wLDM4MC4yTDUxNS4wLDM3NS4wTDUxMS4yLDM2OS43TDUwNy44LDM2NC40TDUwNC43LDM1OS4wTDUwMi4wLDM1My42TDQ5OS43LDM0OC4xTDQ5Ny43LDM0Mi42TDQ5Ni4yLDMzNy4wTDQ5NS4xLDMzMS40TDQ5NC41LDMyNS45TDQ5NC4yLDMyMC4zTDQ5NC41LDMxNC44TDQ5NS4xLDMwOS4zTDQ5Ni4yLDMwNC4wTDQ5Ny43LDI5OC43TDQ5OS43LDI5My41TDUwMi4wLDI4OC41TDUwNC43LDI4My43TDUwNy44LDI3OS4xTDUxMS4yLDI3NC43TDUxNS4wLDI3MC41TDUxOS4wLDI2Ni42TDUyMy40LDI2My4wTDUyNy45LDI1OS44TDUzMi43LDI1Ni44TDUzNy43LDI1NC4yTDU0Mi44LDI1Mi4wTDU0OC4wLDI1MC4yTDU1My4zLDI0OC44TDU1OC43LDI0Ny43TDU2NC4wLDI0Ny4xTDU2OS40LDI0Ni45TDU3NC43LDI0Ny4wTDU4MC4wLDI0Ny42TDU4NS4xLDI0OC41TDU5MC4yLDI0OS44TDU5NS4wLDI1MS40TDU5OS43LDI1My40TDYwNC4yLDI1NS43TDYwOC40LDI1OC4yTDYxMi41LDI2MS4wTDYxNi4zLDI2NC4wTDYxOS44LDI2Ny4xTDYyMy4wLDI3MC40TDYyNi4wLDI3My44TDYyOC43LDI3Ny4zTDYzMS4xLDI4MC44TDYzMy4zLDI4NC4yTDYzNS4yLDI4Ny42TDYzNi44LDI5MC45TDYzOC4yLDI5NC4wTDYzOS40LDI5Ny4wTDY0MC4zLDI5OS44TDY0MS4xLDMwMi4zTDY0MS42LDMwNC41TDY0Mi4wLDMwNi41TDY0Mi4zLDMwOC4xTDY0Mi41LDMwOS40TDY0Mi42LDMxMC4zTDY0Mi42LDMxMC45TDY0Mi42LDMxMS4wWiIgZmlsbD0iI0ZGNkEwMCIvPjxwYXRoIGlkPSJoZWFydC1pbm5lciIgZD0iTTY0Mi42LDMxNy4wTDY0Mi42LDMxNi44TDY0Mi42LDMxNi40TDY0Mi43LDMxNS44TDY0Mi44LDMxNC45TDY0My4wLDMxMy43TDY0My4zLDMxMi4zTDY0My43LDMxMC43TDY0NC4yLDMwOC45TDY0NC45LDMwNi45TDY0NS43LDMwNC44TDY0Ni43LDMwMi41TDY0Ny45LDMwMC4yTDY0OS4zLDI5Ny43TDY1MC44LDI5NS4zTDY1Mi41LDI5Mi44TDY1NC41LDI5MC4zTDY1Ni42LDI4Ny45TDY1OS4wLDI4NS41TDY2MS41LDI4My4yTDY2NC4yLDI4MS4xTDY2Ny4xLDI3OS4xTDY3MC4xLDI3Ny4zTDY3My40LDI3NS42TDY3Ni43LDI3NC4yTDY4MC4yLDI3My4xTDY4My44LDI3Mi4xTDY4Ny41LDI3MS41TDY5MS4yLDI3MS4xTDY5NS4xLDI3MS4wTDY5OC45LDI3MS4xTDcwMi44LDI3MS42TDcwNi42LDI3Mi4zTDcxMC40LDI3My40TDcxNC4yLDI3NC43TDcxNy44LDI3Ni4zTDcyMS40LDI3OC4xTDcyNC44LDI4MC4yTDcyOC4xLDI4Mi42TDczMS4yLDI4NS4xTDczNC4xLDI4Ny45TDczNi44LDI5MC45TDczOS4yLDI5NC4xTDc0MS40LDI5Ny40TDc0My40LDMwMC44TDc0NS4wLDMwNC40TDc0Ni40LDMwOC4xTDc0Ny41LDMxMS45TDc0OC4zLDMxNS44TDc0OC44LDMxOS43TDc0OC45LDMyMy42TDc0OC44LDMyNy42TDc0OC4zLDMzMS42TDc0Ny41LDMzNS42TDc0Ni40LDMzOS42TDc0NS4wLDM0My41TDc0My40LDM0Ny41TDc0MS40LDM1MS40TDczOS4yLDM1NS4yTDczNi44LDM1OS4wTDczNC4xLDM2Mi44TDczMS4yLDM2Ni41TDcyOC4xLDM3MC4yTDcyNC44LDM3My44TDcyMS40LDM3Ny40TDcxNy44LDM4MS4wTDcxNC4yLDM4NC40TDcxMC40LDM4Ny45TDcwNi42LDM5MS4zTDcwMi44LDM5NC43TDY5OC45LDM5OC4wTDY5NS4xLDQwMS4zTDY5MS4yLDQwNC41TDY4Ny41LDQwNy43TDY4My44LDQxMC45TDY4MC4yLDQxNC4wTDY3Ni43LDQxNy4xTDY3My40LDQyMC4yTDY3MC4xLDQyMy4yTDY2Ny4xLDQyNi4yTDY2NC4yLDQyOS4xTDY2MS41LDQzMS45TDY1OS4wLDQzNC43TDY1Ni42LDQzNy40TDY1NC41LDQ0MC4wTDY1Mi41LDQ0Mi42TDY1MC44LDQ0NS4wTDY0OS4zLDQ0Ny4zTDY0Ny45LDQ0OS41TDY0Ni43LDQ1MS42TDY0NS43LDQ1My41TDY0NC45LDQ1NS4zTDY0NC4yLDQ1Ni45TDY0My43LDQ1OC4zTDY0My4zLDQ1OS42TDY0My4wLDQ2MC43TDY0Mi44LDQ2MS42TDY0Mi43LDQ2Mi4zTDY0Mi42LDQ2Mi44TDY0Mi42LDQ2My4xTDY0Mi42LDQ2My4yTDY0Mi42LDQ2My4xTDY0Mi42LDQ2Mi44TDY0Mi41LDQ2Mi4zTDY0Mi40LDQ2MS42TDY0Mi4yLDQ2MC43TDY0MS45LDQ1OS42TDY0MS41LDQ1OC4zTDY0MS4wLDQ1Ni45TDY0MC4zLDQ1NS4zTDYzOS41LDQ1My41TDYzOC41LDQ1MS42TDYzNy4zLDQ0OS41TDYzNS45LDQ0Ny4zTDYzNC40LDQ0NS4wTDYzMi43LDQ0Mi42TDYzMC43LDQ0MC4wTDYyOC42LDQzNy40TDYyNi4yLDQzNC43TDYyMy43LDQzMS45TDYyMS4wLDQyOS4xTDYxOC4xLDQyNi4yTDYxNS4xLDQyMy4yTDYxMS44LDQyMC4yTDYwOC41LDQxNy4xTDYwNS4wLDQxNC4wTDYwMS40LDQxMC45TDU5Ny43LDQwNy43TDU5NC4wLDQwNC41TDU5MC4xLDQwMS4zTDU4Ni4zLDM5OC4wTDU4Mi40LDM5NC43TDU3OC42LDM5MS4zTDU3NC44LDM4Ny45TDU3MS4wLDM4NC40TDU2Ny40LDM4MS4wTDU2My44LDM3Ny40TDU2MC40LDM3My44TDU1Ny4xLDM3MC4yTDU1NC4wLDM2Ni41TDU1MS4xLDM2Mi44TDU0OC40LDM1OS4wTDU0Ni4wLDM1NS4yTDU0My44LDM1MS40TDU0MS44LDM0Ny41TDU0MC4yLDM0My41TDUzOC44LDMzOS42TDUzNy43LDMzNS42TDUzNi45LDMzMS42TDUzNi40LDMyNy42TDUzNi4zLDMyMy42TDUzNi40LDMxOS43TDUzNi45LDMxNS44TDUzNy43LDMxMS45TDUzOC44LDMwOC4xTDU0MC4yLDMwNC40TDU0MS44LDMwMC44TDU0My44LDI5Ny40TDU0Ni4wLDI5NC4xTDU0OC40LDI5MC45TDU1MS4xLDI4Ny45TDU1NC4wLDI4NS4xTDU1Ny4xLDI4Mi42TDU2MC40LDI4MC4yTDU2My44LDI3OC4xTDU2Ny40LDI3Ni4zTDU3MS4wLDI3NC43TDU3NC44LDI3My40TDU3OC42LDI3Mi4zTDU4Mi40LDI3MS42TDU4Ni4zLDI3MS4xTDU5MC4xLDI3MS4wTDU5NC4wLDI3MS4xTDU5Ny43LDI3MS41TDYwMS40LDI3Mi4xTDYwNS4wLDI3My4xTDYwOC41LDI3NC4yTDYxMS44LDI3NS42TDYxNS4xLDI3Ny4zTDYxOC4xLDI3OS4xTDYyMS4wLDI4MS4xTDYyMy43LDI4My4yTDYyNi4yLDI4NS41TDYyOC42LDI4Ny45TDYzMC43LDI5MC4zTDYzMi43LDI5Mi44TDYzNC40LDI5NS4zTDYzNS45LDI5Ny43TDYzNy4zLDMwMC4yTDYzOC41LDMwMi41TDYzOS41LDMwNC44TDY0MC4zLDMwNi45TDY0MS4wLDMwOC45TDY0MS41LDMxMC43TDY0MS45LDMxMi4zTDY0Mi4yLDMxMy43TDY0Mi40LDMxNC45TDY0Mi41LDMxNS44TDY0Mi42LDMxNi40TDY0Mi42LDMxNi44TDY0Mi42LDMxNy4wWiIgZmlsbD0iI0ZGRkZGRiIvPjwvZz4KPC9zdmc+Cg==" alt="" aria-hidden="true" />
+      <div>
+        <div class="fname">88 Heart</div>
+        <div class="fslogan">埼玉県所沢市</div>
+      </div>
+      <nav aria-label="フッターメニュー">
+        <a href="#services">事業内容</a>
+        <a href="#about">88 Heartについて</a>
+        <a href="#overview">事業概要</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+    </div>
+    <p class="hp-updated">HP更新日：2026年12月26日</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copyMail');
+    var msg = document.getElementById('copiedMsg');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var addr = 'info@ai-88-heart.com';
+      function done() {
+        msg.classList.add('on');
+        setTimeout(function () { msg.classList.remove('on'); }, 2200);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(done, function () { fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = addr;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
