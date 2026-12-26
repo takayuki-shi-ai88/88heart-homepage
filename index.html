@@ -406,6 +406,34 @@
   .christmas-video-head{margin:0 0 10px;font-size:1.05rem;font-weight:800;text-align:center}
   .work.christmas-surprise p a,.work.new-year-surprise p a{color:#0047ab;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 </style>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "a62bf697-2e8b-4b0d-af80-00ae9b3717d2",
+      notifyButton: { enable: true, text: {
+        "tip.state.unsubscribed": "通知を受け取る",
+        "tip.state.subscribed": "通知を受け取っています",
+        "tip.state.blocked": "通知がブロックされています",
+        "message.prenotify": "最新情報の通知を受け取りますか？",
+        "message.action.subscribed": "ありがとうございます！",
+        "message.action.resubscribed": "通知を再開しました",
+        "message.action.unsubscribed": "通知を止めました",
+        "dialog.main.title": "88 Heartの通知",
+        "dialog.main.button.subscribe": "受け取る",
+        "dialog.main.button.unsubscribe": "止める",
+        "dialog.blocked.title": "通知を許可してください",
+        "dialog.blocked.message": "ブラウザの設定で通知を許可してください。"
+      }},
+      promptOptions: { slidedown: { prompts: [{ type: "push", autoPrompt: true, text: {
+        actionMessage: "88 Heartの最新情報を通知で受け取りますか？",
+        acceptButton: "受け取る",
+        cancelButton: "あとで"
+      }, delay: { pageViews: 1, timeDelay: 8 } }] } }
+    });
+  });
+</script>
 </head>
 <body>
 
