@@ -90,7 +90,7 @@
   .hero .kana{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;font-weight:800;color:#ff6a00;letter-spacing:-.03em;line-height:1.1;margin:2px 0 0;font-size:clamp(1.2rem,3.2vw,1.9rem);white-space:nowrap}
   .hero .slogan{
     font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;
-    font-size:clamp(1.35rem,3.4vw,1.8rem);margin:22px 0 0;color:var(--ink);
+    font-size:clamp(1.35rem,3.4vw,1.8rem);margin:22px 0 0;color:#182234;
   }
   .hero .lead{margin:14px 0 0;max-width:34em;color:#2a3448}
   .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
@@ -106,6 +106,9 @@
   .hero-logo{display:flex;justify-content:center}
   .hero-logo img{width:min(340px,72vw);height:auto;filter:drop-shadow(0 14px 28px rgba(0,44,120,.22))}
   @media (max-width:760px){
+    .cheer-bubble{top:6px;transform:translate(-50%,0) scale(.6);font-size:1rem;max-width:calc(100vw - 32px)}
+    .cheer-bubble.show{animation:bubblePopMobile 2.2s ease forwards}
+    @keyframes bubblePopMobile{0%{opacity:0;transform:translate(-50%,14px) scale(.6)}12%{opacity:1;transform:translate(-50%,0) scale(1.08)}20%{transform:translate(-50%,4px) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-8px) scale(1)}}
     .hero-in{grid-template-columns:1fr;padding-top:48px;padding-bottom:44px;text-align:center}
     .hero .lead{margin-inline:auto}
     .hero-btns{justify-content:center}
