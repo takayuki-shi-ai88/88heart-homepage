@@ -1064,5 +1064,49 @@ document.querySelectorAll('video[data-b64]').forEach(function(v){
   fix();
 })();
 </script>
+<script>
+/* HP更新検知: 開いた時のETag/Last-Modifiedを記録し、60秒ごとに確認して変わっていたら案内を表示します */
+(function () {
+  var current = null;
+  var shown = false;
+  function versionOf(res) {
+    return res.headers.get('etag') || res.headers.get('last-modified') || '';
+  }
+  function check(isFirst) {
+    fetch(window.location.pathname, { method: 'HEAD', cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) return;
+        var v = versionOf(res);
+        if (!v) return;
+        if (isFirst || current === null) { current = v; return; }
+        if (v !== current && !shown) { shown = true; showBanner(); }
+      })
+      .catch(function () {});
+  }
+  function showBanner() {
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'alert');
+    bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 12px;background:#fff3cd;color:#333;font-size:15px;line-height:1.4;box-shadow:0 2px 8px rgba(0,0,0,.2);text-align:center;';
+    var msg = document.createElement('span');
+    msg.textContent = 'HPが更新されました。更新ボタンを押してください';
+    var reloadBtn = document.createElement('button');
+    reloadBtn.type = 'button';
+    reloadBtn.textContent = '更新する';
+    reloadBtn.style.cssText = 'padding:6px 16px;border:0;border-radius:999px;background:#0b5ed7;color:#fff;font-size:15px;cursor:pointer;';
+    reloadBtn.addEventListener('click', function () { window.location.reload(); });
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.textContent = '閉じる';
+    closeBtn.style.cssText = 'padding:6px 12px;border:1px solid #999;border-radius:999px;background:#fff;color:#333;font-size:15px;cursor:pointer;';
+    closeBtn.addEventListener('click', function () { bar.remove(); });
+    bar.appendChild(msg);
+    bar.appendChild(reloadBtn);
+    bar.appendChild(closeBtn);
+    document.body.appendChild(bar);
+  }
+  check(true);
+  setInterval(function () { check(false); }, 60000);
+})();
+</script>
 </body>
 </html>
