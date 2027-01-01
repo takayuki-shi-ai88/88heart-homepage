@@ -466,6 +466,17 @@
   .news-flex { flex-direction: column !important; align-items: center !important; }
   .news-flex .news-video, .news-flex .news-text { width: 100% !important; max-width: 100% !important; }
   table { display: block !important; max-width: 100% !important; overflow-x: auto !important; }
+  main { overflow-x: clip !important; max-width: 100% !important; }
+  section *, header *, footer * { min-width: 0 !important; }
+  .works-grid { grid-template-columns: minmax(0, 1fr) !important; width: 100% !important; max-width: 100% !important; }
+  .works-grid > *, .work, .works-offer, .works-head-row, .work-thumb, .work-videos, article, figure, div { max-width: 100% !important; box-sizing: border-box !important; }
+  .work, .works-offer, .works-head-row { width: 100% !important; }
+  .works-head-row { flex-wrap: wrap !important; }
+  .works-youtube-urls { flex-wrap: wrap !important; }
+  iframe { width: 100% !important; max-width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; display: block !important; margin-left: auto !important; margin-right: auto !important; }
+  a { overflow-wrap: anywhere !important; word-break: break-word !important; }
+  p, span, li, td, th, h1, h2, h3, h4, figcaption { overflow-wrap: anywhere !important; }
+  pre { max-width: 100% !important; overflow-x: auto !important; }
 }
 </style>
 </head>
