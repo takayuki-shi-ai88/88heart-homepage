@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>88 Heart（ハチハチ ハート）｜AI開発、SNS運用、トレンド情報 — 埼玉県所沢市</title>
@@ -438,13 +441,33 @@
         "dialog.blocked.message": "ブラウザの設定で通知を許可してください。"
       }},
       promptOptions: { slidedown: { prompts: [{ type: "push", autoPrompt: true, text: {
-        actionMessage: "88 Heartの最新情報を通知で受け取りますか？",
-        acceptButton: "受け取る",
+        actionMessage: "最新情報を通知で受け取りますか？いつでも止められます。",
+        acceptButton: "通知を受け取る",
         cancelButton: "あとで"
       }, delay: { pageViews: 1, timeDelay: 8 } }] } }
     });
   });
 </script>
+<style>
+/* 携帯表示のずれ・中央揃え修正（PC表示には影響しません） */
+@media (max-width: 760px) {
+  html, body { overflow-x: hidden !important; max-width: 100% !important; }
+  body { width: 100% !important; }
+  header, .hero, section, footer, .wrap { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
+  .wrap { margin-left: auto !important; margin-right: auto !important; }
+  .hero-in { grid-template-columns: minmax(0, 1fr) !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
+  .hero-in > *, .wrap > * { min-width: 0 !important; }
+  .hero .kana, .hero .slogan, nav a { white-space: normal !important; }
+  .hero .slogan { font-size: clamp(1.05rem, 5.4vw, 1.35rem) !important; }
+  .hero .kana { font-size: clamp(0.85rem, 4.2vw, 1rem) !important; }
+  img, video { max-width: 100% !important; height: auto !important; }
+  section img, section video, .hero img, .news-item img, .news-item video, .work img, .work video { display: block !important; margin-left: auto !important; margin-right: auto !important; }
+  figure { text-align: center !important; margin-left: auto !important; margin-right: auto !important; max-width: 100% !important; }
+  .news-flex { flex-direction: column !important; align-items: center !important; }
+  .news-flex .news-video, .news-flex .news-text { width: 100% !important; max-width: 100% !important; }
+  table { display: block !important; max-width: 100% !important; overflow-x: auto !important; }
+}
+</style>
 </head>
 <body>
 
@@ -987,7 +1010,7 @@ document.querySelectorAll('video[data-b64]').forEach(function(v){
   var loading=false;
   function load(play){
     if(v.src||loading)return; loading=true;
-    Promise.all(v.dataset.b64.split(',').map(function(u){return fetch(u).then(function(r){return r.text();});})).then(function(parts){var t=parts.join('');
+    Promise.all(v.dataset.b64.split(',').map(function(u){return fetch(u + '?v=20270101', {cache: 'no-cache'}).then(function(r){return r.text();});})).then(function(parts){var t=parts.join('');
       var bin=atob(t.trim()); var bytes=new Uint8Array(bin.length);
       for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
       v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
