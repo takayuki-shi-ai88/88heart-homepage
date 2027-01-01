@@ -1046,5 +1046,23 @@ document.querySelectorAll('video[data-b64]').forEach(function(v){
   });
 })();
 </script>
+<script>
+/* OneSignalの通知案内が英語で表示される場合に日本語へ差し替えます（通知機能自体はそのまま） */
+(function () {
+  var map = {
+    "Subscribe to our notifications for the latest news and updates. You can disable anytime.": "最新情報を通知で受け取りますか？いつでも止められます。",
+    "Subscribe": "通知を受け取る",
+    "Later": "あとで"
+  };
+  function fix() {
+    document.querySelectorAll("#onesignal-slidedown-container *, .onesignal-slidedown-container *").forEach(function (el) {
+      var t = el.textContent.trim();
+      if (el.children.length === 0 && map[t]) el.textContent = map[t];
+    });
+  }
+  new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true });
+  fix();
+})();
+</script>
 </body>
 </html>
